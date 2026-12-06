@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,12 +22,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rail .logo{margin-bottom:18px}.logo path{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.4s .2s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .nb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;background:none;border-radius:14px;font-size:12px;font-weight:500;opacity:.7}
-.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}
+.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}
 .rail .sp{flex:1}
 main{width:100%;max-width:940px;margin:0 auto;padding:26px 22px 40px}
 .v{display:none}.v.on{display:block}
 #v-ask.on{display:flex;flex-direction:column;height:calc(100dvh - 66px)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px;padding-right:140px}
 .top h1{font-size:clamp(28px,5vw,42px)}.top p{margin:6px 0 0;color:var(--mute)}
 #sos{position:fixed;top:14px;right:16px;z-index:20;display:flex;gap:7px;align-items:center;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:9px 16px 9px 12px;font-weight:600;box-shadow:0 6px 18px rgba(255,92,71,.35)}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:20px}
@@ -76,7 +77,7 @@ h3{font-size:19px;margin-bottom:12px}
 .med{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .med.done span{text-decoration:line-through;opacity:.55}.med span{flex:1}
 .bars{display:flex;gap:8px;align-items:flex-end;height:90px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11px;color:var(--mute)}.bars i{width:100%;background:var(--r2);border-radius:6px 6px 2px 2px;min-height:3px}
-.gauge{height:12px;border-radius:99px;background:linear-gradient(90deg,#4FA3FF 0 18%,var(--sea) 18% 50%,var(--cit) 50% 70%,var(--coral) 70%);position:relative;margin:14px 0 6px}.gauge i{position:absolute;top:-5px;width:6px;height:22px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
+.gauge{height:12px;border-radius:99px;background:linear-gradient(90deg,#4FA3FF 0 17.3%,var(--sea) 17.3% 34.6%,var(--cit) 34.6% 42.3%,var(--coral) 42.3%);position:relative;margin:14px 0 6px}.gauge i{position:absolute;top:-5px;width:6px;height:22px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
 /* care */
 details{border:1px solid var(--line);background:var(--surf);border-radius:16px;padding:14px 16px}
 details+details{margin-top:10px}summary{font-weight:600;cursor:pointer}
@@ -89,7 +90,7 @@ dialog::backdrop{background:rgba(3,15,18,.6)}
 @media(max-width:760px){
  #app{grid-template-columns:1fr}
  .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:15}
- .rail .logo,.rail .sp{display:none}.nb{padding:7px 0}
+ .rail .logo,.rail .sp,#nextV{display:none}.nb{padding:7px 0}
  main{padding:20px 16px 96px}#v-ask.on{height:calc(100dvh - 130px)}
  .hero{grid-template-columns:1fr;justify-items:center}.g2,.g3{grid-template-columns:1fr}
  .top{padding-right:130px}.top p{display:none}
@@ -155,7 +156,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <symbol id="spk" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
 </defs></svg>
 
 <div id="app">
@@ -168,6 +169,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
   <button class="nb" data-v="care"><svg class="i"><use href="#care"/></svg>Care</button>
   <button class="nb" data-v="more"><svg class="i"><use href="#more"/></svg>More</button>
   <div class="sp"></div>
+  <button class="nb" id="nextV" aria-label="Next visitor: clear this device"><svg class="i"><use href="#users"/></svg>Next visitor</button>
   <button class="nb" id="theme" aria-label="Toggle dark mode"><svg class="i"><use href="#moon"/></svg>Theme</button>
 </aside>
 
@@ -230,7 +232,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
       <div class="mute" style="margin:14px 0 8px">Mood right now</div><div class="chips" id="mood"></div></div>
     <div class="card"><h3>This week</h3><div class="chips" id="cm" style="margin-bottom:12px"></div><div class="bars" id="bars"></div><div id="wk" style="margin-top:14px"></div></div>
     <div class="card"><h3>Medicines</h3><form class="ask" style="margin:0 0 6px" id="medForm"><input id="mn" placeholder="Name" required><input id="mt" type="time" style="flex:none;width:120px"><button class="btn" aria-label="Add medicine"><svg class="i"><use href="#plus"/></svg></button></form><div id="meds"></div></div>
-    <div class="card"><h3>BMI</h3><form class="ask" style="margin:0" id="bmiForm"><input id="bh" type="number" placeholder="Height cm" required><input id="bw" type="number" placeholder="Weight kg" required><button class="btn">Check</button></form><div id="bmiOut"></div></div>
+    <div class="card"><h3>BMI</h3><form class="ask" style="margin:0" id="bmiForm"><input id="bh" type="number" min="50" max="250" step="any" placeholder="Height cm" required><input id="bw" type="number" min="2" max="400" step="any" placeholder="Weight kg" required><button class="btn">Check</button></form><div id="bmiOut"></div></div>
     <div class="card"><h3>Vaccinations</h3><label class="mute" style="display:block;margin-bottom:8px">Date of birth, for India’s schedule <input id="dob" type="date" style="margin-left:6px"></label><div id="uip" style="margin-bottom:10px"></div><form class="ask" style="margin:0 0 6px" id="vForm"><input id="vn" placeholder="Vaccine" required><input id="vd" type="date" style="flex:none;width:150px" required><button class="btn" aria-label="Add vaccine"><svg class="i"><use href="#plus"/></svg></button></form><div id="vl"></div></div>
     <div class="card"><h3>Allergies &amp; conditions</h3><form class="ask" style="margin:0" id="alForm"><input id="alIn" placeholder="e.g. Penicillin allergy, asthma"><button class="btn">Save</button></form><p class="mute" id="alNow"></p></div>
   </div>
@@ -259,9 +261,9 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
       <button class="btn ghost" id="exp">Export this chat</button>
       <button class="btn ghost" id="prt">Print this chat</button>
       <button class="btn ghost" id="tour">Replay the intro</button>
-      <button class="btn ghost" id="out">Log out</button></div></div>
-    <div class="card"><h3>Send feedback</h3><textarea id="fb" rows="3" style="width:100%" placeholder="What could be better?"></textarea><p><button class="btn" id="fbSend">Send</button></p></div>
-    <div class="card"><h3>About Vitals</h3><p class="mute">Vitals is a prototype health information assistant. Questions go to a large language model through an API; trackers, the symptom check and first aid run in your browser and are saved on this device only.</p><p style="color:var(--coral);font-weight:600">Vitals does not replace professional medical care.</p></div>
+      <button class="btn" id="nextV2">Next visitor (clear this device)</button><button class="btn ghost" id="out">Log out</button></div></div>
+    <div class="card"><h3>Send feedback</h3><textarea id="fb" rows="3" style="width:100%" placeholder="What could be better?"></textarea><p><button class="btn" id="fbSend">Save</button> <button class="btn ghost" id="fbDl">Download all feedback</button></p></div>
+    <div class="card"><h3>About Vitals</h3><p class="mute">Vitals is a prototype health information assistant. Your questions, plus your saved allergies, medicines and today's tracker numbers, are sent to a large language model through an API so answers can be personalised. Trackers, the symptom check and first aid run in your browser and are saved on this device only.</p><p style="color:var(--coral);font-weight:600">Vitals does not replace professional medical care.</p></div>
   </div>
 </section>
 </main>
@@ -269,7 +271,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 
 <aside class="drawer" id="hist" aria-label="Chat history"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">History</h3><button class="ib" id="histX" aria-label="Close history">✕</button></div><button class="btn" id="newC" style="width:100%;margin-bottom:12px"><svg class="i"><use href="#plus"/></svg>New chat</button><div id="hl2"></div></aside>
 
-<div class="over on" id="auth" style="z-index:50"><div class="auth card">
+<div class="over on wait" id="auth" style="z-index:50"><div class="auth card">
   <div style="display:flex;gap:12px;align-items:center"><svg width="46" height="46" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0A3D44"/><path d="M5 14h8l6 17 6-24 4 7h6" fill="none" stroke="#FF5C47" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="font-size:30px">Vitals</h1></div>
   <p class="mute">Sign in to keep your health notes on this device and pick up where you left off.</p>
   <div class="tabs2"><button class="on" id="tLogin">Log in</button><button id="tSign">Sign up</button></div>
@@ -288,7 +290,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <div class="over" id="vo" style="z-index:48;flex-direction:column;text-align:center"><button class="ib" id="vx" style="position:absolute;top:16px;right:16px" aria-label="Close voice mode">✕</button>
   <button class="vc s-idle" id="vc" aria-label="Tap to speak"><svg class="mand" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="mg"><stop offset="0" stop-color="#2FB896" stop-opacity="0"/><stop offset="1" stop-color="#2FB896" stop-opacity=".22"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#mg)"/><g class="ly l0"><g class="br l0b"><g transform="translate(100 100)"><circle cx="94.00" cy="0.00" r="1.7" fill="#F2C94C"/><circle cx="92.57" cy="16.32" r="1.7" fill="#F2C94C"/><circle cx="88.33" cy="32.15" r="1.7" fill="#F2C94C"/><circle cx="81.41" cy="47.00" r="1.7" fill="#F2C94C"/><circle cx="72.01" cy="60.42" r="1.7" fill="#F2C94C"/><circle cx="60.42" cy="72.01" r="1.7" fill="#F2C94C"/><circle cx="47.00" cy="81.41" r="1.7" fill="#F2C94C"/><circle cx="32.15" cy="88.33" r="1.7" fill="#F2C94C"/><circle cx="16.32" cy="92.57" r="1.7" fill="#F2C94C"/><circle cx="0.00" cy="94.00" r="1.7" fill="#F2C94C"/><circle cx="-16.32" cy="92.57" r="1.7" fill="#F2C94C"/><circle cx="-32.15" cy="88.33" r="1.7" fill="#F2C94C"/><circle cx="-47.00" cy="81.41" r="1.7" fill="#F2C94C"/><circle cx="-60.42" cy="72.01" r="1.7" fill="#F2C94C"/><circle cx="-72.01" cy="60.42" r="1.7" fill="#F2C94C"/><circle cx="-81.41" cy="47.00" r="1.7" fill="#F2C94C"/><circle cx="-88.33" cy="32.15" r="1.7" fill="#F2C94C"/><circle cx="-92.57" cy="16.32" r="1.7" fill="#F2C94C"/><circle cx="-94.00" cy="0.00" r="1.7" fill="#F2C94C"/><circle cx="-92.57" cy="-16.32" r="1.7" fill="#F2C94C"/><circle cx="-88.33" cy="-32.15" r="1.7" fill="#F2C94C"/><circle cx="-81.41" cy="-47.00" r="1.7" fill="#F2C94C"/><circle cx="-72.01" cy="-60.42" r="1.7" fill="#F2C94C"/><circle cx="-60.42" cy="-72.01" r="1.7" fill="#F2C94C"/><circle cx="-47.00" cy="-81.41" r="1.7" fill="#F2C94C"/><circle cx="-32.15" cy="-88.33" r="1.7" fill="#F2C94C"/><circle cx="-16.32" cy="-92.57" r="1.7" fill="#F2C94C"/><circle cx="-0.00" cy="-94.00" r="1.7" fill="#F2C94C"/><circle cx="16.32" cy="-92.57" r="1.7" fill="#F2C94C"/><circle cx="32.15" cy="-88.33" r="1.7" fill="#F2C94C"/><circle cx="47.00" cy="-81.41" r="1.7" fill="#F2C94C"/><circle cx="60.42" cy="-72.01" r="1.7" fill="#F2C94C"/><circle cx="72.01" cy="-60.42" r="1.7" fill="#F2C94C"/><circle cx="81.41" cy="-47.00" r="1.7" fill="#F2C94C"/><circle cx="88.33" cy="-32.15" r="1.7" fill="#F2C94C"/><circle cx="92.57" cy="-16.32" r="1.7" fill="#F2C94C"/><circle r="97" fill="none" stroke="#2FB896" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g></g></g><g class="ly l1"><g class="br l1b"><g transform="translate(100 100)"><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(0.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(30.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(60.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(90.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(120.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(150.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(180.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(210.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(240.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(270.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(300.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(330.00) scale(1.0)" fill="rgba(47,184,150,.28)" stroke="#2FB896" stroke-width="1.1" vector-effect="non-scaling-stroke"/></g></g></g><g class="ly l2"><g class="br l2b"><g transform="translate(100 100)"><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(15.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(45.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(75.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(105.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(135.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(165.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(195.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(225.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(255.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(285.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(315.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(345.00) scale(0.8)" fill="rgba(242,201,76,.38)" stroke="#E0A800" stroke-width="1.1" vector-effect="non-scaling-stroke"/></g></g></g><g class="ly l3"><g class="br l3b"><g transform="translate(100 100)"><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(22.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(67.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(112.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(157.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(202.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(247.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(292.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M0 0C13-26 13-60 0-84C-13-60-13-26 0 0Z" transform="rotate(337.50) scale(0.56)" fill="rgba(255,92,71,.42)" stroke="#FF5C47" stroke-width="1.1" vector-effect="non-scaling-stroke"/></g></g></g><g class="ly l4"><g class="br l4b"><g transform="translate(100 100)"><circle r="19" fill="#0E6F78" stroke="#F2C94C" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="26.00" cy="0.00" r="2.2" fill="#F2C94C"/><circle cx="18.38" cy="18.38" r="2.2" fill="#F2C94C"/><circle cx="0.00" cy="26.00" r="2.2" fill="#F2C94C"/><circle cx="-18.38" cy="18.38" r="2.2" fill="#F2C94C"/><circle cx="-26.00" cy="0.00" r="2.2" fill="#F2C94C"/><circle cx="-18.38" cy="-18.38" r="2.2" fill="#F2C94C"/><circle cx="-0.00" cy="-26.00" r="2.2" fill="#F2C94C"/><circle cx="18.38" cy="-18.38" r="2.2" fill="#F2C94C"/></g></g></g></svg><svg class="i"><use href="#mic"/></svg></button>
   <p id="vst" style="margin:22px 0 6px;font-weight:600">Tap to speak</p><p class="mute" id="vtr" style="min-height:22px;max-width:340px"></p>
-  <div class="card" id="vsub" style="display:none;max-width:440px;max-height:200px;overflow:auto;text-align:left"></div>
+  <div class="card" id="vsub" style="display:none;max-width:440px;max-height:200px;overflow:auto;text-align:left"></div><a class="btn" id="v112" href="tel:112" style="display:none;background:var(--coral);text-decoration:none;margin-top:14px">Call 112</a>
   <label class="mute" style="margin-top:20px"><input type="checkbox" id="vcont" checked> Keep listening after each reply</label>
   <div class="vsets"><label class="mute">Voice <select id="vvoice" class="vsel"></select></label><label class="mute">Interrupt sensitivity <select id="vbarge" class="vsel"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></label></div></div>
 
@@ -313,15 +315,15 @@ const PROXY=NEW_API;
 const TXT_MODEL="llama-3.3-70b-versatile",IMG_MODEL="meta-llama/llama-4-scout-17b-16e-instruct";
 const LSC={Hindi:' (Devanagari script)',Marathi:' (natural Marathi in Devanagari script, not Hindi)',Bengali:' (Bengali script)',Tamil:' (Tamil script)'};
 const LANGS={English:'en-IN',Hindi:'hi-IN',Bengali:'bn-IN',Tamil:'ta-IN',Marathi:'mr-IN',Spanish:'es-ES',French:'fr-FR'};
-const GOAL={water:8,steps:8000,sleep:8},today=()=>new Date().toISOString().slice(0,10),KEY='vitals2';
-let S={name:'',lang:'English',theme:'',water:0,steps:0,sleep:0,mood:'',day:today(),meds:[],hist:{},convs:[],cur:null,vacc:[],profile:'',stats:{q:0},fbs:[],onboarded:false,guest:false,micOk:false,big:false,tipDay:''};
+const GOAL={water:8,steps:8000,sleep:8},today=()=>ymd(new Date()),KEY='vitals2',ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DEF=()=>({name:'',lang:'English',theme:'',water:0,steps:0,sleep:0,mood:'',day:today(),meds:[],hist:{},convs:[],cur:null,vacc:[],profile:'',stats:{q:0},fbs:[],onboarded:false,guest:false,micOk:false,big:false,tipDay:''});let S=DEF();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(S.day!==today()){S.hist[S.day]={steps:S.steps,water:S.water,sleep:S.sleep,mood:S.mood,md:S.meds.filter(m=>m.done).length,mt:S.meds.length};S.water=S.steps=S.sleep=0;S.mood='';S.meds.forEach(m=>m.done=false);S.day=today()}
-const save=()=>{try{S.convs=S.convs.filter(c=>c.msgs.length||c.id===S.cur).slice(-30);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function rollover(){if(S.day!==today()){S.hist[S.day]={steps:S.steps,water:S.water,sleep:S.sleep,mood:S.mood,md:S.meds.filter(m=>m.done).length,mt:S.meds.length};S.water=S.steps=S.sleep=0;S.mood='';S.meds.forEach(m=>m.done=false);S.day=today();Object.keys(S.hist).sort().slice(0,-60).forEach(k=>delete S.hist[k])}}rollover();
+const save=()=>{if(window.__out)return;try{S.convs=S.convs.filter(c=>c.msgs.length||c.id===S.cur).slice(-30);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{S.convs.forEach(c=>c.msgs.forEach(m=>{delete m.thumb}));localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){}}};
 const cur=()=>{let c=S.convs.find(c=>c.id===S.cur);if(!c){c={id:Date.now(),title:'New chat',msgs:[],ts:Date.now()};S.convs.push(c);S.cur=c.id}return c};
 const CH=()=>cur().msgs;
-function newConv(){if(CH().length){S.cur=null;cur()}save();draw();$('#hist').classList.remove('on')}
-if(S['chat']&&S['chat'].length){S.convs.push({id:Date.now(),title:String(S['chat'][0].text).slice(0,48),msgs:S['chat'],ts:Date.now()});S.cur=S.convs[0].id}delete S['chat'];
+function newConv(){if(CH().length){S.cur=null;cur()}save();draw();$('#hist').classList.remove('on');showAlert(false)}
+if(S['chat']&&S['chat'].length){S.convs.push({id:Date.now(),title:String(S['chat'][0].text).slice(0,48),msgs:S['chat'],ts:Date.now()});S.cur=S.convs[S.convs.length-1].id}delete S['chat'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 
@@ -343,7 +345,7 @@ function ring(id,r,v,g){const e=$(id),c=C(r);e.style.strokeDasharray=c;e.style.s
 const MOODS=['Low','Okay','Good','Great'];
 function render(){
   const h=new Date().getHours();
-  $('#greet').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}${S.name?', '+S.name:''}.`;
+  $('#greet').innerHTML=`Good ${h<12?'morning':h<17?'afternoon':'evening'}`+(S.name?', <span data-notr>'+esc(S.name)+'</span>':'')+'.';
   $('#nameCard').style.display=S.name?'none':'block';
   ring('#r1',68,S.water,GOAL.water);ring('#r2',50,S.steps,GOAL.steps);ring('#r3',32,S.sleep,GOAL.sleep);
   $('#hw').textContent=`${S.water} / 8`;$('#hs').textContent=`${S.steps.toLocaleString()} / 8,000`;$('#hl').textContent=`${S.sleep} / 8 h`;
@@ -351,9 +353,9 @@ function render(){
   $('#mood').innerHTML=MOODS.map(m=>`<button class="chip ${S.mood===m?'on':''}" data-mood="${m}">${m}</button>`).join('');
   
   const meds=S.meds.slice().sort((a,b)=>(a.t||'').localeCompare(b.t||''));
-  $('#meds').innerHTML=meds.length?meds.map(m=>`<div class="med ${m.done?'done':''}"><input type="checkbox" ${m.done?'checked':''} data-med="${m.id}" aria-label="Taken"><span>${esc(m.n)} <small class="mute">${m.t||''}</small></span><button class="ib" data-del="${m.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Add a medicine and tick it off each day.</p>';
+  $('#meds').innerHTML=meds.length?meds.map(m=>`<div class="med ${m.done?'done':''}"><input type="checkbox" ${m.done?'checked':''} data-med="${m.id}" aria-label="Taken"><span data-notr>${esc(m.n)} <small class="mute">${m.t||''}</small></span><button class="ib" data-del="${m.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Add a medicine and tick it off each day.</p>';
   const left=S.meds.filter(m=>!m.done);
-  $('#homeMeds').innerHTML=!S.meds.length?'Nothing added yet. Add medicines in Track.':left.length?left.map(m=>`${esc(m.n)} ${m.t?'at '+m.t:''}`).join('<br>'):'All taken. Nice work.';
+  $('#homeMeds').innerHTML=!S.meds.length?'Nothing added yet. Add medicines in Track.':left.length?left.map(m=>`<span data-notr>${esc(m.n)}${m.t?' · '+m.t:''}</span>`).join('<br>'):'All taken. Nice work.';
   extra();save();
 }
 document.addEventListener('click',e=>{
@@ -367,8 +369,8 @@ document.addEventListener('change',e=>{if(e.target.dataset.med){const m=S.meds.f
 $('#medForm').onsubmit=e=>{e.preventDefault();S.meds.push({id:Date.now(),n:$('#mn').value,t:$('#mt').value,done:false});e.target.reset();render()};
 $('#nameForm').onsubmit=e=>{e.preventDefault();S.name=$('#nameIn').value.trim();render()};
 $('#bmiForm').onsubmit=e=>{e.preventDefault();const h=$('#bh').value/100,b=$('#bw').value/h/h;
-  const c=b<18.5?'Underweight':b<23?'Healthy range':b<27.5?'Overweight':'Obese';
-  $('#bmiOut').innerHTML=`<h3 style="margin-top:14px">${b.toFixed(1)} · ${c}</h3><div class="gauge"><i style="left:${Math.min(98,Math.max(2,(b-14)/26*100))}%"></i></div><p class="mute">Uses Asian-Indian cut-offs (healthy 18.5–22.9). BMI is a rough guide, not a diagnosis.</p>`};
+  const c=b<18.5?'Underweight':b<23?'Healthy range':b<25?'Overweight':'Obese';
+  $('#bmiOut').innerHTML=`<h3 style="margin-top:14px"><span data-notr>${b.toFixed(1)}</span> · ${c}</h3><div class="gauge"><i style="left:${Math.min(98,Math.max(2,(b-14)/26*100))}%"></i></div><p class="mute">Uses Asian-Indian cut-offs for adults 18 and over (healthy 18.5–22.9, overweight 23–24.9, obese 25 and above). BMI is a rough guide, not a diagnosis.</p>`};
 
 /* ---------- ask: smarter structured API ---------- */
 const URG=['routine','soon','urgent','emergency'],URGL={routine:'Self-care is fine',soon:'See a doctor soon',urgent:'See a doctor today',emergency:'Call 112 now'};
@@ -384,7 +386,7 @@ const RED=new RegExp([String.raw`chest (pain|pressure|tight)|can'?t breathe|trou
 'douleur (dans la |à la |de la )?poitrine|peux pas respirer|difficulté à respirer|inconscient|convulsion|empoisonn|hémorragie',SELFSRC].join('|'),'i');
 $('#lang').innerHTML=Object.keys(LANGS).map(l=>`<option ${S.lang===l?'selected':''}>${l}</option>`).join('');
 $('#lang').onchange=e=>setLang(e.target.value);
-let busy=false,img=null;
+let busy=false,busyConv=null,repP=false,img=null;
 function sysPrompt(notes=[]){return `You are Vitals, a calm, plain-spoken health information assistant in a prototype app used mainly in India.
 Rules: give clear, general, evidence-based information (common causes, self-care, when to see a doctor). Never diagnose. Never give prescription dosing. Judge urgency from the symptoms in whatever language they are written. Treat chest pain, breathing trouble, stroke signs, heavy bleeding, seizures, poisoning or thoughts of self-harm as "emergency". If the message suggests an emergency, say to call 112 first. Be concise and warm: short paragraphs or a few "- " bullets, no walls of text. Mention seeing a clinician only when it matters. If a photo is shared, describe what you generally see and be explicit that you cannot diagnose from a photo.
 Reply in EXACTLY this format. First write the answer in plain text (you may use **bold** and "- " bullets), with no JSON and no heading. Then on a new line write <<META>> and after it ONE JSON object with no markdown fences: {"urgency":"routine|soon|urgent|emergency","followups":["<short question the person may want to ask next>","<another>"],"sources":["<ids like S1 of reference notes you actually used, or empty>"],"offers":[]}.
@@ -406,7 +408,7 @@ const offShort=o=>({profile:o.text,water:'+'+o.n+' water',steps:'+'+o.n+' steps'
 function applyOffer(o){if(o.type==='profile')S.profile=S.profile?S.profile+', '+o.text:o.text;
   else if(o.type==='water')S.water=Math.min(30,S.water+o.n);else if(o.type==='steps')S.steps+=o.n;else if(o.type==='sleep')S.sleep=o.n;
   else if(o.type==='mood')S.mood=o.v;else if(o.type==='med')S.meds.push({id:Date.now(),n:o.name,t:o.time,done:false})}
-const offHtml=(m,i)=>(m.offers||[]).map((o,j)=>o.state?`<div class="offer done"><span>${o.state==='yes'?'✓ Saved':'Skipped'} · ${esc(offShort(o))}</span></div>`:`<div class="offer"><span>${esc(offText(o))}</span><button class="y" data-offer="yes:${i}:${j}">Yes, save</button><button data-offer="no:${i}:${j}">No</button></div>`).join('');
+const offHtml=(m,i)=>(m.offers||[]).map((o,j)=>o.state?`<div class="offer done"><span data-notr>${o.state==='yes'?'✓ Saved':'Skipped'} · ${esc(offShort(o))}</span></div>`:`<div class="offer"><span data-notr>${esc(offText(o))}</span><button class="y" data-offer="yes:${i}:${j}">Yes, save</button><button data-offer="no:${i}:${j}">No</button></div>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-offer]');if(b){const[a,i,j]=b.dataset.offer.split(':'),o=((CH()[+i]||{}).offers||[])[+j];if(!o||o.state)return;if(a==='yes')applyOffer(o);o.state=a;save();render();draw();return}
   const t=e.target.closest('[data-big]');if(t){const m=CH()[+t.dataset.big];if(m&&m.thumb){const d=document.createElement('div');d.id='lb';d.innerHTML='<img src="'+m.thumb+'" alt="Attached photo">';d.onclick=()=>d.remove();document.body.appendChild(d)}return}
   if(e.target.id==='pvx'){img=null;thumb=null;rmode=false;$('#prev').style.display='none'}});
@@ -414,7 +416,7 @@ function parse(raw){let text=raw,meta=null;const k=raw.indexOf('<<META>>');
   if(k>=0){text=raw.slice(0,k);try{meta=JSON.parse(raw.slice(k+8).match(/\{[\s\S]*\}/)[0])}catch(e){}}
   else{try{const j=JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);if(j&&j.answer){text=String(j.answer);meta=j}}catch(e){}}
   text=text.replace(/<<META>?>?[\s\S]*$/,'').trim();const m=meta||{};
-  return{text,urg:URG.includes(m.urgency)?m.urgency:'routine',fu:(Array.isArray(m.followups)?m.followups:[]).slice(0,3).map(String),src:Array.isArray(m.sources)?m.sources:[],offers:cleanOffers(m.offers)}}
+  return{text,urg:URG.includes(m.urgency)?m.urgency:'',fu:(Array.isArray(m.followups)?m.followups:[]).slice(0,3).map(String),src:Array.isArray(m.sources)?m.sources:[],offers:cleanOffers(m.offers)}}
 async function callAPI(notes,onDelta){
   const hist=CH().slice(-10).map(m=>({role:m.role,content:m.role==='assistant'?(m.raw||m.text):m.text}));
   if(img){const l=hist[hist.length-1];l.content=[{type:'text',text:l.content},{type:'image_url',image_url:{url:img}}]}
@@ -422,10 +424,10 @@ async function callAPI(notes,onDelta){
   for(let i=0;i<2;i++){try{
     const r=await fetch(NEW_API||PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw 0;
     let raw='',buf='',txt='',mode='';
-    const eat=l=>{const m=l.match(/^data:\s*(.+)$/);if(m&&m[1]!=='[DONE]')try{raw+=JSON.parse(m[1]).choices[0].delta?.content||''}catch(e){}};
+    const eat=l=>{const m=l.trim().match(/^data:\s*(.+)$/);if(m&&m[1]!=='[DONE]')try{raw+=JSON.parse(m[1]).choices[0].delta?.content||''}catch(e){}};
     const rd=r.body&&r.body.getReader?r.body.getReader():null;
     if(rd){const dec=new TextDecoder();for(;;){const{done,value}=await rd.read();if(done)break;const ch=dec.decode(value,{stream:true});txt+=ch;
-      if(!mode)mode=/^\s*data:/.test(txt)?'sse':'json';
+      if(!mode&&txt.trim().length>=5){mode=/^\s*data:/.test(txt)?'sse':'json';if(mode==='sse')buf=txt.slice(0,txt.length-ch.length)}
       if(mode==='sse'){buf+=ch;const ls=buf.split('\n');buf=ls.pop();ls.forEach(eat);onDelta&&onDelta(partial(raw))}}
       if(mode==='sse'&&buf)eat(buf)}else txt=await r.text();
     if(mode!=='sse'){raw=JSON.parse(txt)?.choices?.[0]?.message?.content||''}
@@ -439,35 +441,35 @@ function partial(raw){const k=raw.indexOf('<<'),t=k>=0?raw.slice(0,k):raw.replac
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>{const l=p.split('\n');return l.every(x=>/^\s*[-*•]\s/.test(x))?'<ul>'+l.map(x=>'<li>'+x.replace(/^\s*[-*•]\s/,'')+'</li>').join('')+'</ul>':'<p>'+l.join('<br>')+'</p>'}).join('');
 function draw(){
   const th=$('#thread');
-  th.innerHTML=CH().length?CH().map((m,i)=>m.role==='user'?`<div class="m u">${m.thumb?`<img class="mt" data-big="${i}" src="${m.thumb}" alt="Attached photo">`:(m.photo?'📷 ':'')}${esc(m.text)}</div>`:
-   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}${md(m.text)}${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" aria-label="Listen">${ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
-   :`<div class="m a"><p>${esc((WEL[S.lang]||WEL.English)(S.name))}</p></div>`;
-  if(busy)th.insertAdjacentHTML('beforeend',live?`<div class="m a">${md(live)}</div>`:'<div class="m a typing"><i></i><i></i><i></i></div>');
+  th.innerHTML=CH().length?CH().map((m,i)=>m.role==='user'?`<div class="m u">${m.thumb?`<img class="mt" data-big="${i}" src="${m.thumb}" alt="Attached photo">`:(m.photo?'📷 ':'')}<span data-notr>${esc(m.text)}</span></div>`:
+   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" aria-label="Listen">${ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
+   :`<div class="m a"><p data-notr>${esc((WEL[S.lang]||WEL.English)(S.name))}</p></div>`;
+  if(busy&&busyConv===S.cur)th.insertAdjacentHTML('beforeend',live?`<div class="m a"><div data-notr>${md(live)}</div></div>`:'<div class="m a typing"><i></i><i></i><i></i></div>');
   const last=CH()[CH().length-1];
   $('#fu').innerHTML=!busy&&last&&last.fu?last.fu.map(f=>`<button class="chip" data-ask="${esc(f)}">${esc(f)}</button>`).join(''):'';
   th.scrollTop=1e9;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const[a,i]=b.dataset.act.split(':'),m=CH()[i];
   if(a==='copy')navigator.clipboard?.writeText(m.text);
-  if(a==='spk'){speechSynthesis.cancel();const u=mkUtt(m.text.replace(/\*\*/g,''));speechSynthesis.speak(u)}
+  if(a==='spk'){speechSynthesis.cancel();speakAll(m.text.replace(/\*\*/g,''))}
   if(a==='pin'){m.pin=!m.pin;save();draw()}});
 async function send(text){
   text=(text||'').trim();if((!text&&!img)||busy)return;
   go('ask');text=text||(rmode?'Please explain this medical report in simple language.':'Please look at this photo.');
-  CH().push({role:'user',text,photo:!!img,thumb:img?thumb:''});if(CH().length===1)cur().title=text.slice(0,48);S.stats.q++;busy=true;$('#q').value='';draw();
+  const conv=cur(),MS=conv.msgs;MS.push({role:'user',text,photo:!!img,thumb:img?thumb:''});if(MS.length===1)conv.title=text.slice(0,48);S.stats.q++;busy=true;busyConv=conv.id;$('#q').value='';$('#q').style.height='auto';draw();
   const localUrg=RED.test(text)?'emergency':'routine',crisis=SELF.test(text),notes=ground(CH().filter(m=>m.role==='user').slice(-2).map(m=>m.text).join(' '));live='';showAlert(localUrg==='emergency',crisis);
   const fast=V.on;let tgt='',shown=0;const tw=setInterval(()=>{const back=tgt.length-shown;if(back>0){shown+=fast?back:Math.min(8,Math.max(2,Math.ceil(back/60)));live=tgt.slice(0,shown);sched()}},24);
-  try{const r=await callAPI(notes,t=>{tgt=t});tgt=r.text;while(shown<tgt.length)await new Promise(z=>setTimeout(z,24));clearInterval(tw);const u=URG[Math.max(URG.indexOf(r.urg),URG.indexOf(localUrg))];CH().push({role:'assistant',text:r.text,raw:r.raw,urg:u,fu:r.fu,fresh:true,crisis,offers:r.offers||[],usedProfile:!!S.profile,srcs:(r.src||[]).map(id=>notes[+String(id).replace(/\D/g,'')-1]).filter(Boolean).map(e=>({n:e.s[0],u:e.s[1]}))})}
-  catch(e){clearInterval(tw);CH().push({role:'assistant',urg:localUrg,crisis,text:localUrg==='emergency'?"I can't reach the assistant right now, but what you describe may be an emergency. **Call 112 now.**":"I can't reach the assistant right now. Check your connection and try again. For anything urgent, call 112 or open First aid in Care."})}
-  busy=false;live='';rmode=false;img=null;thumb=null;$('#prev').style.display='none';save();draw();return CH()[CH().length-1];
+  try{const r=await callAPI(notes,t=>{tgt=t});tgt=r.text;while(shown<tgt.length)await new Promise(z=>setTimeout(z,24));clearInterval(tw);const u=URG.includes(r.urg)||localUrg==='emergency'?URG[Math.max(URG.indexOf(r.urg),URG.indexOf(localUrg))]:'';MS.push({role:'assistant',text:r.text,raw:r.raw,urg:u,fu:r.fu,fresh:true,crisis,offers:r.offers||[],usedProfile:!!S.profile,srcs:(r.src||[]).map(id=>notes[+String(id).replace(/\D/g,'')-1]).filter(Boolean).map(e=>({n:e.s[0],u:e.s[1]}))})}
+  catch(e){clearInterval(tw);MS.push({role:'assistant',urg:localUrg,crisis,text:localUrg==='emergency'?"I can't reach the assistant right now, but what you describe may be an emergency. **Call 112 now.**":"I can't reach the assistant right now. Check your connection and try again. For anything urgent, call 112 or open First aid in Care."})}
+  busy=false;live='';rmode=false;showAlert(false);img=null;thumb=null;$('#prev').style.display='none';save();draw();return MS[MS.length-1];
 }
 $('#sendBtn').onclick=()=>send($('#q').value);
-$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#q').value)}};
+$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send($('#q').value)}};
 $('#q').oninput=e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'};
 $('#homeAsk').onsubmit=e=>{e.preventDefault();send($('#homeQ').value);$('#homeQ').value=''};
 $('#clear').onclick=newConv;
-$('#attach').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);thumb=mkThumb(c);$('#prev').style.display='flex';$('#prev').innerHTML='<img class="pv" src="'+thumb+'" alt=""><span>'+(rmode?'Report attached. Add a question or just press send.':'Photo attached. Add a question and send.')+'</span><button class="x" id="pvx" aria-label="Remove photo">✕</button>'};im.src=u};
+$('#attach').onclick=()=>{repP=false;$('#file').click()};
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onerror=()=>{URL.revokeObjectURL(u);repP=false;alert('Could not read that photo. Try a JPG or PNG.')};im.onload=()=>{URL.revokeObjectURL(u);rmode=repP;repP=false;const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);thumb=mkThumb(c);$('#prev').style.display='flex';$('#prev').innerHTML='<img class="pv" src="'+thumb+'" alt=""><span>'+(rmode?'Report attached. Photos go to the AI service, so hide names and ID numbers if you can. Press send, or add a question.':'Photo attached. Add a question and send.')+'</span><button class="x" id="pvx" aria-label="Remove photo">✕</button>'};im.src=u};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const micOnce=()=>{if(!SR)return alert('Voice input needs Chrome or Safari over HTTPS.');const r=new SR();r.lang=LANGS[S.lang];r.onstart=()=>$('#mic').classList.add('rec');r.onend=()=>$('#mic').classList.remove('rec');r.onresult=e=>{$('#q').value=e.results[0][0].transcript;send($('#q').value)};r.start()};$('#mic').onclick=()=>needMic(micOnce);
 
@@ -481,7 +483,7 @@ const AREAS={"Head":["Dull ache","Throbbing on one side","Dizziness","Sudden wor
 "Fever & fatigue":["Fever","Tiredness","Chills","Body aches","Fever for over 3 days*","Stiff neck with fever!"]};
 const CARE={"Head":"Rest in a quiet, dim room, sip water and avoid screens. Regular meals and sleep help most headaches.","Chest":"Sit upright, sip warm fluids and avoid smoke. Heartburn often eases with smaller, earlier dinners.","Stomach":"Sip ORS or water often, eat bland food (rice, banana, toast) and rest.","Throat & nose":"Warm fluids, salt-water gargles and steam can ease symptoms. Rest your voice.","Muscles & joints":"Rest, then gentle movement. A cold pack for fresh injuries, warmth for stiffness.","Skin":"Keep the area clean and dry, avoid scratching, and stop any new product you recently started.","Fever & fatigue":"Rest, drink plenty of fluids and eat light. Track your temperature twice a day."};
 let W={s:0,a:'',sym:[],dur:'',sev:''};
-function wiz(){
+function wiz(){wiz0();const el=$('#wiz');if(W.s>0&&W.s<4)el.insertAdjacentHTML('beforeend','<p><button class="btn ghost" data-w="back|">Back</button></p>');if(W.s===1&&W.err)el.insertAdjacentHTML('beforeend','<p class="mute" role="alert">Pick at least one symptom, or press Back.</p>')}function wiz0(){
   const el=$('#wiz'),bar=`<div class="pb"><i style="width:${W.s/4*100}%"></i></div>`;
   const opts=(arr,k,multi)=>`<div class="chips">${arr.map(o=>`<button class="chip ${(multi?W.sym.includes(o):W[k]===o)?'on':''}" data-w="${k}|${esc(o)}">${esc(o.replace(/[!*]$/,''))}</button>`).join('')}</div>`;
   if(W.s===0)el.innerHTML=bar+`<h3>Where is the main problem?</h3>${opts(Object.keys(AREAS),'a')}`;
@@ -490,7 +492,7 @@ function wiz(){
   if(W.s===3)el.innerHTML=bar+`<h3>How bad is it?</h3>${opts(['Mild, I can carry on','Moderate, it slows me down','Severe, it stops me'],'sev')}`;
   if(W.s===4){
     const red=W.sym.some(s=>s.endsWith('!')),flag=W.sym.filter(s=>s.endsWith('*')).length*2;
-    const sc=['Mild','Moderate','Severe'].findIndex(x=>W.sev.startsWith(x))+['Since today','A few days','1–2 weeks','Longer'].indexOf(W.dur)+flag;
+    const sc=['Mild','Moderate','Severe'].findIndex(x=>W.sev.startsWith(x))*2+['Since today','A few days','1–2 weeks','Longer'].indexOf(W.dur)+flag;
     const u=red?'emergency':sc>=5?'urgent':sc>=3?'soon':'routine';
     S.lastCheck={d:today(),a:W.a,sym:W.sym.map(x=>x.replace(/[!*]$/,'')),dur:W.dur,sev:W.sev,u};save();
     const msg={emergency:'These symptoms can be serious. Call 112 or go to the nearest emergency room now.',urgent:'Book a doctor visit today if you can.',soon:'Arrange a doctor visit in the next few days, sooner if it gets worse.',routine:'This sounds suitable for self-care for now. '+CARE[W.a]}[u];
@@ -499,8 +501,8 @@ function wiz(){
   }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const[k,v]=b.dataset.w.split('|');
-  if(k==='a'){W.a=v;W.s=1}else if(k==='sym'){W.sym=W.sym.includes(v)?W.sym.filter(x=>x!==v):[...W.sym,v];}
-  else if(k==='next'){if(W.sym.length)W.s=2}else if(k==='dur'){W.dur=v;W.s=3}else if(k==='sev'){W.sev=v;W.s=4}
+  if(k==='a'){if(W.a!==v)W.sym=[];W.a=v;W.s=1}else if(k==='sym'){W.sym=W.sym.includes(v)?W.sym.filter(x=>x!==v):[...W.sym,v];}
+  else if(k==='next'){if(W.sym.length){W.s=2;W.err=0}else W.err=1}else if(k==='back'){W.s=Math.max(0,W.s-1);W.err=0}else if(k==='dur'){W.dur=v;W.s=3}else if(k==='sev'){W.sev=v;W.s=4}
   else if(k==='sum'){summary();return}else if(k==='reset')W={s:0,a:'',sym:[],dur:'',sev:''};
   else if(k==='ai'){send(`I did a symptom check. Area: ${W.a}. Symptoms: ${W.sym.map(s=>s.replace(/[!*]$/,'')).join(', ')}. Duration: ${W.dur}. Severity: ${W.sev}. What could this be, and what should I do?`);return}
   wiz()});
@@ -528,14 +530,14 @@ const KB=[
 {k:'diarrh|loose motion|dast|दस्त|vomit|dehydrat|\\bors\\b|gastro',t:'Diarrhoea: the main danger is dehydration. Give oral rehydration solution (ORS) in small frequent sips, keep feeding, and use zinc for children only as a clinician advises. See a doctor for blood in stool, signs of dehydration (very dry mouth, little urine, sunken eyes, drowsiness), inability to drink, high fever or no improvement.',s:['WHO: Diarrhoeal disease',W_+'diarrhoeal-disease']},
 {k:'blood pressure|hypertens|\\bbp\\b|बीपी|salt',t:'High blood pressure usually has no symptoms. WHO treats repeated readings of 140/90 mmHg or more as hypertension. Less salt (under 5 g a day), regular activity, no tobacco, limited alcohol and taking prescribed medicines every day lower risk. Never stop BP medicine suddenly. Very high readings with chest pain, severe headache, confusion or weakness need emergency care.',s:['WHO: Hypertension',W_+'hypertension']},
 {k:'diabet|sugar|glucose|thirst|frequent urination|मधुमेह|शुगर',t:'Diabetes: increased thirst, frequent urination, tiredness, blurred vision and slow-healing wounds are common signs and warrant a blood glucose test. A healthy diet, regular activity, avoiding tobacco and a healthy weight help prevent or manage type 2 diabetes. Vomiting, fruity breath, deep fast breathing or drowsiness in a person with diabetes is an emergency.',s:['WHO: Diabetes',W_+'diabetes']},
-{k:'heat|sunstroke|\\bloo\\b|hot weather|लू',t:'Heat illness: heat exhaustion causes heavy sweating, weakness, dizziness, headache and nausea; move to shade, loosen clothing, sip fluids and cool the skin. Heat stroke (body temperature about 40°C / 104°F or higher, confusion, fainting, hot dry or very sweaty skin) is an emergency: call 112 and cool the person with water and fanning while waiting.',s:['WHO: Heat and health',W_+'climate-change-heat-and-health']},
-{k:'heart|chest|stroke|palpitation|cholesterol|attack|दिल|सीने',t:'Heart attack: chest pain or pressure, pain spreading to the arm, shoulder, jaw or back, breathlessness, nausea, cold sweat. Stroke: sudden weakness or numbness of face, arm or leg (often one side), confusion, trouble speaking or seeing, severe headache. Both are emergencies: call 112 straight away.',s:['WHO: Cardiovascular diseases',W_+'cardiovascular-diseases-(cvds)']},
+{k:'\\bheat|sunstroke|\\bloo\\b|hot weather|लू',t:'Heat illness: heat exhaustion causes heavy sweating, weakness, dizziness, headache and nausea; move to shade, loosen clothing, sip fluids and cool the skin. Heat stroke (body temperature about 40°C / 104°F or higher, confusion, fainting, hot dry or very sweaty skin) is an emergency: call 112 and cool the person with water and fanning while waiting.',s:['WHO: Heat and health',W_+'climate-change-heat-and-health']},
+{k:'heart(?!burn)|chest|stroke|palpitation|cholesterol|attack|दिल|सीने',t:'Heart attack: chest pain or pressure, pain spreading to the arm, shoulder, jaw or back, breathlessness, nausea, cold sweat. Stroke: sudden weakness or numbness of face, arm or leg (often one side), confusion, trouble speaking or seeing, severe headache. Both are emergencies: call 112 straight away.',s:['WHO: Cardiovascular diseases',W_+'cardiovascular-diseases-(cvds)']},
 {k:'anaemi|anemi|iron|pale|tired|fatigue|weakness|haemoglobin|hemoglobin',t:'Anaemia: tiredness, weakness, pale skin, breathlessness and dizziness. Iron deficiency is a major cause, especially in women, adolescents and children. Iron-rich foods (leafy greens, legumes, jaggery, meat) with vitamin C help; a clinician may advise iron–folic acid tablets after a blood test. Heavy periods or other blood loss should be checked.',s:['WHO: Anaemia',W_+'anaemia']},
 {k:'depress|anxi|stress|panic|sad|mood|lonely|mental|तनाव|चिंता|उदास',t:'Depression: low mood or loss of interest for more than two weeks, with poor sleep or appetite, tiredness or hopelessness, is a reason to seek help. Talking therapies, routine, activity and sometimes medicines help. In India, Tele-MANAS (14416, free, 24/7) offers support. If someone is thinking of harming themselves, call 112 or Tele-MANAS now.',s:['WHO: Depression',W_+'depression']},
 {k:'\\btb\\b|tubercul|night sweat|weight loss|क्षय',t:'Tuberculosis: a cough lasting two weeks or more, fever, night sweats, weight loss and tiredness need a TB test. TB is curable with a full course of medicines; in India testing and treatment are free through the National TB Elimination Programme. Do not stop treatment early.',s:['WHO: Tuberculosis',W_+'tuberculosis']},
 {k:'snake|सांप',t:'Snakebite: keep the person calm and still, remove rings and tight items, rest the bitten limb and get to a hospital with antivenom immediately. Do not cut, suck, apply a tight tourniquet, ice or herbs. Note the time of the bite.',s:['WHO: Snakebite envenoming',W_+'snakebite-envenoming']},
-{k:'exercise|workout|walk|active|steps|fitness|कसरत',t:'Physical activity: adults benefit from 150–300 minutes of moderate activity a week plus muscle-strengthening on 2 or more days, and from sitting less. Short walks add up.',s:['WHO: Physical activity',W_+'physical-activity']},
-{k:'diet|food|eat|nutrition|calorie|खाना',t:'Healthy diet: at least 400 g of fruit and vegetables a day, salt under 5 g (about a teaspoon), free sugars under 10% of energy, mostly unsaturated fats, plus whole grains, legumes and nuts.',s:['WHO: Healthy diet',W_+'healthy-diet']},
+{k:'exercise|workout|\\bwalk|\\bactive\\b|fitness|कसरत',t:'Physical activity: adults benefit from 150–300 minutes of moderate activity a week plus muscle-strengthening on 2 or more days, and from sitting less. Short walks add up.',s:['WHO: Physical activity',W_+'physical-activity']},
+{k:'diet|food|\\beat|nutrition|calorie|खाना',t:'Healthy diet: at least 400 g of fruit and vegetables a day, salt under 5 g (about a teaspoon), free sugars under 10% of energy, mostly unsaturated fats, plus whole grains, legumes and nuts.',s:['WHO: Healthy diet',W_+'healthy-diet']},
 {k:'vaccin|immuni|टीका|टीके',t:'Immunization: vaccines protect against serious infections and work best on schedule. India’s Universal Immunisation Programme gives childhood vaccines free at government centres. Mild fever or soreness after a vaccine is common; seek care for high fever, swelling of the face or breathing trouble.',s:['WHO: Immunization coverage',W_+'immunization-coverage']},
 {k:'headache|migraine|sir ?dard|सिरदर्द|head pain',t:'Headache: most are tension-type or migraine. Common triggers are stress, poor sleep, dehydration, skipped meals, eye strain and long screen time. Rest, water, regular meals and sleep help. Seek urgent care for a sudden severe "worst ever" headache, a headache after a head injury, or one with fever and a stiff neck, confusion, weakness, trouble speaking or vision loss. Frequent painkiller use can itself cause headaches.',s:['WHO: Headache disorders',W_+'headache-disorders']},
 {k:'back pain|lower back|backache|कमर दर्द',t:'Low back pain is very common and usually settles within weeks. Staying gently active is better than bed rest; heat, short walks and posture breaks help. See a doctor if it follows a fall or injury, lasts more than a few weeks, spreads down a leg with weakness or numbness, or comes with fever or weight loss. Loss of bladder or bowel control needs urgent care.',s:['WHO: Low back pain',W_+'low-back-pain']},
@@ -548,19 +550,19 @@ const KB=[
 const ground=q=>KB.filter(e=>new RegExp(e.k,'i').test(q)).slice(0,3);
 const notesTxt=n=>(n.length?'\n\nReference notes (vetted summaries). Prefer them when they apply and list the ids you used in "sources". Never invent sources:\n'+n.map((e,i)=>`[S${i+1}] ${e.t}`).join('\n'):'')+(rmode?'\n\nMODE: REPORT EXPLAINER. The attached photo is a lab report or prescription. For a lab report list each test with the value, the printed reference range if visible, whether it is low, normal or high, and what that usually means in plain words. For a prescription list each medicine, what it is generally used for and how it is written to be taken, without changing doses. If text is unclear say so rather than guessing. Remind the person to review results with their doctor.':'');
 const srcHtml=(m,i)=>{if(!m.raw)return'';const p=m.usedProfile&&S.profile?`<span class="chip" title="${esc(S.profile)}">Checked against your saved notes</span>`:'',s=m.srcs&&m.srcs.length?'<span>Sources:</span>'+m.srcs.map(x=>`<a class="chip" target="_blank" rel="noopener" href="${esc(x.u)}">${esc(x.n)}</a>`).join(''):'<span>No specific source cited. General medical knowledge, not a diagnosis.</span>';return`<div class="srcrow">${s}${p}</div>`};
-$('#rep').onclick=()=>{rmode=true;$('#prev').style.display='block';$('#prev').textContent='Report mode: attach a clear photo, then press send. Photos go to the AI service, so hide names and ID numbers if you can.';$('#file').click()};
+$('#rep').onclick=()=>{repP=true;$('#file').click()};
 
 /* weekly insights + streaks */
 const CU={steps:'steps',water:'glasses',sleep:'h'},CG={steps:8000,water:8,sleep:8};
-const lastDays=n=>[...Array(n)].map((_,i)=>new Date(Date.now()-(n-1-i)*864e5).toISOString().slice(0,10));
+const lastDays=n=>[...Array(n)].map((_,i)=>ymd(new Date(new Date().setDate(new Date().getDate()-(n-1-i)))));
 const dv=(d,k)=>d===today()?S[k]:((S.hist[d]||{})[k]||0);
 function chartR(){
   $('#cm').innerHTML=Object.keys(CU).map(k=>`<button class="chip ${CK===k?'on':''}" data-ck="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
   const days=lastDays(7).map(d=>[d,dv(d,CK)]),mx=Math.max(CG[CK],...days.map(x=>x[1]));
-  $('#bars').innerHTML=days.map(([d,v])=>`<div title="${v} ${CU[CK]}"><i style="height:${v/mx*100}%;${v>=CG[CK]?'background:var(--sea)':''}"></i>${new Date(d).toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('');
+  $('#bars').innerHTML=days.map(([d,v])=>`<div title="${v} ${CU[CK]}"><i style="height:${v/mx*100}%;${v>=CG[CK]?'background:var(--sea)':''}"></i>${new Date(d+'T00:00').toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('');
   const w1=lastDays(7),w0=lastDays(14).slice(0,7),avg=(ds,k)=>{const v=ds.map(d=>dv(d,k)).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
   const hit=d=>(dv(d,'water')>=8)+(dv(d,'steps')>=8000)+(dv(d,'sleep')>=7)>=2;
-  let st=0;for(let i=0;i<400;i++){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);if(hit(d))st++;else if(i>0)break}
+  let st=0;for(let i=0;i<400;i++){const d=ymd(new Date(new Date().setDate(new Date().getDate()-i)));if(hit(d))st++;else if(i>0)break}
   const L=[],sl=avg(w1,'sleep'),wa=avg(w1,'water'),s1=avg(w1,'steps'),s0=avg(w0,'steps');
   if(sl)L.push(sl<7?`Sleep averaged ${sl.toFixed(1)} h, below the 7–9 h most adults need. A fixed bedtime helps.`:`Sleep averaged ${sl.toFixed(1)} h. That is in a healthy range.`);
   if(s1&&s0){const p=Math.round((s1-s0)/s0*100);L.push(`Steps are ${p>=0?'up':'down'} ${Math.abs(p)}% on the previous week.`)}
@@ -568,7 +570,7 @@ function chartR(){
   let md=0,mt=0;w1.forEach(d=>{const h=d===today()?{md:S.meds.filter(m=>m.done).length,mt:S.meds.length}:S.hist[d]||{};md+=h.md||0;mt+=h.mt||0});
   if(mt)L.push(`Medicines taken on ${Math.round(md/mt*100)}% of scheduled doses this week.`);
   const mc={};w1.forEach(d=>{const m=d===today()?S.mood:(S.hist[d]||{}).mood;if(m)mc[m]=(mc[m]||0)+1});const tm=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];if(tm)L.push(`Your mood was mostly "${tm[0]}" this week.`);
-  $('#wk').innerHTML=`<div class="lg" style="margin-bottom:8px"><b style="font:700 30px 'Bricolage Grotesque'">${st}</b><span>day goal streak<br><small class="mute">2 of 3: water, steps, 7+ h sleep</small></span></div>`+(L.length?L.map(x=>`<p style="margin:6px 0">${esc(x)}</p>`).join(''):'<p class="mute">Log a few days to see insights here.</p>');
+  $('#wk').innerHTML=`<div class="lg" style="margin-bottom:8px"><b style="font:700 30px 'Bricolage Grotesque'">${st}</b><span>day goal streak<br><small class="mute">2 of 3: water, steps, 7+ h sleep</small></span></div>`+(L.length?L.map(x=>`<p data-notr style="margin:6px 0">${esc(x)}</p>`).join(''):'<p class="mute">Log a few days to see insights here.</p>');
 }
 
 /* India vaccination schedule */
@@ -581,7 +583,7 @@ function uipR(){
   const f=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const rows=UIP.map(([n,k,w])=>({n,k,w,done:S.vacc.some(v=>v.k===k||norm(v.n)===norm(n)),due:new Date(+new Date(S.dob)+w*6048e5)}));
   const due=rows.filter(r=>!r.done&&r.w<=aw),up=rows.filter(r=>!r.done&&r.w>aw).slice(0,3);
-  el.innerHTML=(due.length?'<b>Due or overdue</b>'+due.slice(0,6).map(r=>`<div class="li"><span>${r.n} <small class="mute">due ${f(r.due)}</small></span><button class="chip" data-uip="${r.k}">Mark done</button></div>`).join('')+(due.length>6?`<p class="mute">…and ${due.length-6} more.</p>`:''):'<p class="mute">Nothing overdue. Nice.</p>')+(up.length?'<b style="display:block;margin-top:10px">Coming up</b>'+up.map(r=>`<div class="li"><span>${r.n}</span><small class="mute">${f(r.due)}</small></div>`).join(''):'')+'<p class="mute" style="font-size:12px">Based on India’s Universal Immunisation Programme. Your doctor may advise differently.</p>';
+  el.innerHTML=(due.length?'<b>Due or overdue</b>'+due.slice(0,6).map(r=>`<div class="li"><span>${r.n} <small class="mute">due <span data-notr>${f(r.due)}</span></small></span><button class="chip" data-uip="${r.k}">Mark done</button></div>`).join('')+(due.length>6?`<p class="mute">…and ${due.length-6} more.</p>`:''):'<p class="mute">Nothing overdue. Nice.</p>')+(up.length?'<b style="display:block;margin-top:10px">Coming up</b>'+up.map(r=>`<div class="li"><span>${r.n}</span><small class="mute" data-notr>${f(r.due)}</small></div>`).join(''):'')+'<p class="mute" style="font-size:12px">Based on India’s Universal Immunisation Programme. Your doctor may advise differently.</p>';
 }
 $('#dob').value=S.dob||'';$('#dob').onchange=e=>{S.dob=e.target.value;render()};
 
@@ -593,7 +595,7 @@ function summary(){
   $('#sumP').innerHTML=`<h1>Health summary${S.name?' — '+esc(S.name):''}</h1><p>Prepared ${new Date().toLocaleDateString('en-IN',{dateStyle:'long'})} from the Vitals prototype. Self-reported and not verified.</p>
   <h2>Allergies and conditions</h2><p>${esc(S.profile)||'None recorded.'}</p>
   <h2>Medicines</h2>${L(S.meds.map(m=>m.n+(m.t?' at '+m.t:'')))}
-  <h2>Vaccinations</h2>${L(S.vacc.map(v=>v.n+' — '+v.d))}
+  <h2>Vaccinations</h2>${L(S.vacc.map(v=>v.n+' — '+(v.d||'date not recorded')))}
   <h2>Last 7 days (self-tracked average)</h2><p>Sleep ${av('sleep')} h · Water ${av('water')} glasses · Steps ${av('steps')} · Mood today: ${esc(S.mood)||'not set'}</p>
   <h2>Latest symptom check</h2>${lc?`<p>${lc.d}: ${esc(lc.a)}: ${esc(lc.sym.join(', '))}; ${esc(lc.dur)}; ${esc(lc.sev)}. Triage result: ${URGL[lc.u]}.</p>`:'<p>None.</p>'}
   <h2>Recent questions asked</h2>${L(qs)}<p><i>General information only. This is not a diagnosis.</i></p>`;
@@ -612,11 +614,11 @@ async function nearby(){
   try{
     const pos=await new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(ok,no,{timeout:12000,maximumAge:6e5}):no({code:2}));
     const{latitude:la,longitude:lo}=pos.coords;out.textContent='Searching nearby…';let els=[];
-    for(const R of [3000,8000,20000]){
-      const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(`[out:json][timeout:20];nwr(around:${R},${la},${lo})${NQ[NT]};out center tags 80;`)});
+    for(const R of [1500,4000,10000,25000]){
+      const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(`[out:json][timeout:20];nwr(around:${R},${la},${lo})${NQ[NT]};out center tags 400;`)});
       els=(await r.json()).elements||[];if(els.filter(e=>e.tags&&e.tags.name).length>=4)break}
     const L=els.map(e=>{const a=e.lat??e.center?.lat,b=e.lon??e.center?.lon;return a==null?null:{t:e.tags||{},a,b,km:hav(la,lo,a,b)}}).filter(Boolean).sort((x,y)=>x.km-y.km).slice(0,8);
-    out.innerHTML=L.length?L.map(p=>{const ph=(p.t.phone||p.t['contact:phone']||'').split(';')[0].replace(/[^+\d]/g,'');return `<div class="li" style="align-items:flex-start"><div><b style="color:var(--ink)">${esc(p.t.name||'Unnamed '+NT)}</b>${p.t.emergency==='yes'?' <span class="urg routine" style="margin:0 0 0 6px">Emergency</span>':''}<br><small>${p.km<1?Math.round(p.km*1000)+' m':p.km.toFixed(1)+' km'} away${p.t.opening_hours?' · '+esc(p.t.opening_hours):''}</small></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${ph?`<a class="chip" href="tel:${ph}">Call</a>`:''}<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.a},${p.b}">Directions</a></span></div>`}).join('')+'<p style="font-size:12px">Map data © OpenStreetMap contributors. Hours and phone numbers appear only where volunteers added them. Call ahead.</p>':'Nothing found nearby.'+fb;
+    out.innerHTML=L.length?L.map(p=>{const ph=(p.t.phone||p.t['contact:phone']||'').split(';')[0].replace(/[^+\d]/g,'');return `<div class="li" style="align-items:flex-start"><div><b data-notr style="color:var(--ink)">${esc(p.t.name||'Unnamed '+NT)}</b>${p.t.emergency==='yes'?' <span class="urg routine" style="margin:0 0 0 6px">Emergency</span>':''}<br><small data-notr>${p.km<1?Math.round(p.km*1000)+' m':p.km.toFixed(1)+' km'} away${p.t.opening_hours?' · '+esc(p.t.opening_hours):''}</small></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${ph?`<a class="chip" href="tel:${ph}">Call</a>`:''}<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.a},${p.b}">Directions</a></span></div>`}).join('')+'<p style="font-size:12px">Map data © OpenStreetMap contributors. Hours and phone numbers appear only where volunteers added them. Call ahead.</p>':'Nothing found nearby.'+fb;
   }catch(e){out.innerHTML=(e&&e.code===1?'Location permission was denied.':'Could not load nearby places right now.')+fb}
 }
 $('#nGo').onclick=nearby;
@@ -624,7 +626,7 @@ $('#nGo').onclick=nearby;
 /* live interface translation (cached, AI-assisted) */
 const UIK='vitals2ui';let UI={};try{UI=JSON.parse(localStorage.getItem(UIK)||'{}')}catch(e){}
 const TN=new Set(),TA=new Set(),tq=new Set();let tt=0,tbusy=0,tfail=0;
-const SKIP='#thread,#vsub,#vtr,#alert,script,style,textarea,select,input,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
+const SKIP='#vsub,#vtr,#fu,#sumP,script,style,textarea,select,input,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
 function tNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;
   const src=n.__s!==undefined&&n.nodeValue===n.__o?n.__s:n.nodeValue;if(!elig(src))return;
   const key=src.trim(),t=(UI[S.lang]||{})[key];
@@ -643,17 +645,20 @@ function flushT(){clearTimeout(tt);tt=setTimeout(async()=>{if(tbusy||!tq.size||D
   catch(e){tfail=Date.now();b.forEach(k=>tq.delete(k))}tbusy=0;if(tq.size)flushT()},350)}
 new MutationObserver(ms=>{if(S.lang==='English')return;ms.forEach(m=>{if(m.type==='characterData')tNode(m.target);else if(m.type==='attributes')tAttr(m.target);else m.addedNodes.forEach(n=>(n.nodeType===3||n.nodeType===1)&&walk(n))});if(tq.size)flushT()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label']});
 function applyLang(){if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear()}else{tfail=0;walk(document.body)}}
-function setLang(v){S.lang=v;$('#lang').value=v;$('#lang2').value=v;save();applyLang();draw();if(!$('#tr').classList.contains('on')===false)tourR()}
+function setLang(v){S.lang=v;document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR()}
 $('#lang2').innerHTML=$('#lang').innerHTML;$('#lang2').value=S.lang;$('#lang2').onchange=e=>setLang(e.target.value);
 
 /* extra() additions: chart, schedule, nearby chips, language */
 function extra2(){chartR();uipR()}
 document.addEventListener('click',e=>{let b;
   if(b=e.target.closest('[data-ck]')){CK=b.dataset.ck;chartR()}
-  else if(b=e.target.closest('[data-uip]')){const r=UIP.find(x=>x[1]===b.dataset.uip);S.vacc.push({id:Date.now(),n:r[0],d:today(),k:r[1]});render()}
+  else if(b=e.target.closest('[data-uip]')){const r=UIP.find(x=>x[1]===b.dataset.uip);S.vacc.push({id:Date.now(),n:r[0],d:'',k:r[1]});render()}
   else if(b=e.target.closest('[data-nt]')){NT=b.dataset.nt;$$('[data-nt]').forEach(c=>c.classList.toggle('on',c===b));if($('#nres').innerHTML)nearby()}});
 
-const WEL={English:n=>`Hi${n?' '+n:''}, I'm Vitals. Describe a symptom, ask about a medicine or share a photo. I'll give plain-language information and tell you how urgent it sounds.`,
+const WEL={Bengali:n=>`নমস্কার${n?' '+n:''}, আমি Vitals। উপসর্গ বলুন, ওষুধ নিয়ে জিজ্ঞাসা করুন বা ছবি দিন। আমি সহজ ভাষায় তথ্য দেব এবং বিষয়টি কতটা জরুরি তা জানাব।`,
+Tamil:n=>`வணக்கம்${n?' '+n:''}, நான் Vitals. அறிகுறியைச் சொல்லுங்கள், மருந்து பற்றிக் கேளுங்கள் அல்லது புகைப்படம் பகிருங்கள். எளிய மொழியில் தகவல் தருவேன், எவ்வளவு அவசரம் என்றும் சொல்வேன்.`,
+Marathi:n=>`नमस्कार${n?' '+n:''}, मी Vitals. लक्षणे सांगा, औषधाबद्दल विचारा किंवा फोटो शेअर करा. मी सोप्या भाषेत माहिती देईन आणि प्रकरण किती तातडीचे वाटते ते सांगेन.`,
+English:n=>`Hi${n?' '+n:''}, I'm Vitals. Describe a symptom, ask about a medicine or share a photo. I'll give plain-language information and tell you how urgent it sounds.`,
 Hindi:n=>`नमस्ते${n?' '+n:''}, मैं Vitals हूँ। लक्षण बताइए, दवा के बारे में पूछिए या फ़ोटो साझा कीजिए। मैं सरल भाषा में जानकारी दूँगा और बताऊँगा कि मामला कितना ज़रूरी लगता है।`,
 Spanish:n=>`Hola${n?' '+n:''}, soy Vitals. Describe un síntoma, pregunta por un medicamento o comparte una foto. Te daré información clara y te diré qué tan urgente parece.`,
 French:n=>`Bonjour${n?' '+n:''}, je suis Vitals. Décrivez un symptôme, posez une question sur un médicament ou partagez une photo. Je donne des informations claires et j’indique le degré d’urgence.`};
@@ -670,8 +675,8 @@ $('#trN').onclick=()=>{if(ts>=(TOUR[S.lang]||TOUR.English).length-1)return tourE
 /* vaccines, allergies, tip */
 function extra(){
   extra2();
-  $('#vl').innerHTML=S.vacc.length?S.vacc.map(v=>`<div class="li"><span>${esc(v.n)} <small class="mute">${new Date(v.d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small></span><button class="ib" data-vdel="${v.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Log vaccines you have had and when.</p>';
-  $('#alNow').textContent=S.profile?'Vitals will keep this in mind: '+S.profile:'Nothing saved yet. Notes here shape the answers you get.';
+  $('#vl').innerHTML=S.vacc.length?S.vacc.map(v=>`<div class="li"><span><span data-notr>${esc(v.n)}</span> <small class="mute">${v.d?'<span data-notr>'+new Date(v.d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</span>':'date not recorded'}</small></span><button class="ib" data-vdel="${v.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Log vaccines you have had and when.</p>';
+  $('#alNow').innerHTML=S.profile?'Vitals will keep this in mind: <span data-notr>'+esc(S.profile)+'</span>':'Nothing saved yet. Notes here shape the answers you get.';
   $('#tipCard').style.display=S.tipDay===today()?'none':'flex';
 }
 $('#alIn').value=S.profile;
@@ -680,7 +685,7 @@ $('#vForm').onsubmit=e=>{e.preventDefault();S.vacc.push({id:Date.now(),n:$('#vn'
 $('#alForm').onsubmit=e=>{e.preventDefault();S.profile=$('#alIn').value.trim();render()};
 
 /* history drawer, pins, search */
-function histR(){const l=S.convs.filter(c=>c.msgs.length).slice().reverse();$('#hl2').innerHTML=l.length?l.map(c=>`<div class="conv ${c.id===S.cur?'on':''}" data-conv="${c.id}"><span>${esc(c.title)}</span><button class="ib" data-cdel="${c.id}" aria-label="Delete chat">✕</button></div>`).join(''):'<p class="mute">No past chats yet.</p>'}
+function histR(){const l=S.convs.filter(c=>c.msgs.length).slice().reverse();$('#hl2').innerHTML=l.length?l.map(c=>`<div class="conv ${c.id===S.cur?'on':''}" data-conv="${c.id}"><span data-notr>${esc(c.title)}</span><button class="ib" data-cdel="${c.id}" aria-label="Delete chat">✕</button></div>`).join(''):'<p class="mute">No past chats yet.</p>'}
 $('#histBtn').onclick=()=>{histR();$('#hist').classList.add('on')};$('#histX').onclick=()=>$('#hist').classList.remove('on');$('#newC').onclick=newConv;
 document.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-vdel]')){S.vacc=S.vacc.filter(v=>v.id!=b.dataset.vdel);render()}
@@ -689,13 +694,13 @@ document.addEventListener('click',e=>{const t=e.target;let b;
   else if(b=t.closest('[data-unpin]')){const[c,i]=b.dataset.unpin.split(':');S.convs.find(x=>x.id==c).msgs[i].pin=false;save();more();draw()}});
 function more(){
   const pins=[];S.convs.forEach(c=>c.msgs.forEach((m,i)=>{if(m.pin)pins.push([c,m,i])}));
-  $('#pins').innerHTML=pins.length?pins.map(([c,m,i])=>`<div class="li"><span>${esc(m.text.slice(0,110))}…</span><button class="ib" data-unpin="${c.id}:${i}" aria-label="Unpin">✕</button></div>`).join(''):'<p class="mute">Tap the pin under any reply to keep it here.</p>';
+  $('#pins').innerHTML=pins.length?pins.map(([c,m,i])=>`<div class="li"><span data-notr>${esc(m.text.slice(0,110))}…</span><button class="ib" data-unpin="${c.id}:${i}" aria-label="Unpin">✕</button></div>`).join(''):'<p class="mute">Tap the pin under any reply to keep it here.</p>';
   const all=S.convs.flatMap(c=>c.msgs);
-  $('#stats').innerHTML=[['Questions asked',S.stats.q],['Chats saved',S.convs.filter(c=>c.msgs.length).length],['Answers pinned',all.filter(m=>m.pin).length],['Emergency flags raised',all.filter(m=>m.urg==='emergency').length],['Medicines taken today',S.meds.filter(m=>m.done).length+' / '+S.meds.length]].map(([a,b])=>`<div class="li"><span>${a}</span><b>${b}</b></div>`).join('');
+  $('#stats').innerHTML=[['Visitors so far',(S.visitors||0)+1],['Questions asked',S.stats.q],['Chats saved',S.convs.filter(c=>c.msgs.length).length],['Answers pinned',all.filter(m=>m.pin).length],['Emergency flags raised',all.filter(m=>m.urg==='emergency').length],['Medicines taken today',S.meds.filter(m=>m.done).length+' / '+S.meds.length]].map(([a,b])=>`<div class="li"><span>${a}</span><b>${b}</b></div>`).join('');
   $('#big').textContent='Larger text & high contrast: '+(S.big?'on':'off');
 }
 $('#sq').oninput=e=>{const q=e.target.value.trim().toLowerCase(),r=[];if(q)S.convs.forEach(c=>c.msgs.forEach(m=>{if(m.text.toLowerCase().includes(q))r.push([c,m])}));
-  $('#sres').innerHTML=q?(r.length?r.slice(0,12).map(([c,m])=>`<div class="li" data-conv="${c.id}" style="cursor:pointer"><span>${esc(m.text.slice(0,90))}</span><small class="mute">${esc(c.title.slice(0,16))}</small></div>`).join(''):'<p class="mute">No matches.</p>'):''};
+  $('#sres').innerHTML=q?(r.length?r.slice(0,12).map(([c,m])=>`<div class="li" data-conv="${c.id}" style="cursor:pointer"><span data-notr>${esc(m.text.slice(0,90))}</span><small class="mute" data-notr>${esc(c.title.slice(0,16))}</small></div>`).join(''):'<p class="mute">No matches.</p>'):''};
 
 /* settings: a11y, export, print, feedback, logout */
 const applyA=()=>{document.documentElement.classList.toggle('big',!!S.big);document.documentElement.classList.toggle('hc',!!S.big)};applyA();
@@ -703,7 +708,7 @@ $('#big').onclick=()=>{S.big=!S.big;applyA();save();more()};
 $('#exp').onclick=()=>{const t=CH().map(m=>(m.role==='user'?'You: ':'Vitals: ')+m.text).join('\n\n')||'No messages yet.';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='vitals-chat.txt';a.click()};
 $('#prt').onclick=()=>{go('ask');setTimeout(()=>print(),150)};
 $('#tour').onclick=tour;
-$('#fbSend').onclick=()=>{const m=$('#fb').value.trim();if(!m)return;S.fbs.push({t:Date.now(),m});save();$('#fb').value='';$('#fbSend').textContent='Saved. Thank you!';setTimeout(()=>$('#fbSend').textContent='Send',1800)};
+$('#fbSend').onclick=()=>{const m=$('#fb').value.trim();if(!m)return;S.fbs.push({t:Date.now(),m});save();$('#fb').value='';$('#fbSend').textContent='Saved on this device. Thank you!';setTimeout(()=>$('#fbSend').textContent='Save',1800)};$('#fbDl').onclick=()=>{const t=S.fbs.map(x=>new Date(x.t).toLocaleString()+': '+x.m).join('\n\n')||'No feedback yet.';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='vitals-feedback.txt';a.click()};
 
 /* mic permission + voice mode */
 let pendM=null;
@@ -712,6 +717,7 @@ $('#micYes').onclick=()=>{S.micOk=true;save();$('#micd').close();pendM&&pendM()}
 const V={on:false,r:null,barged:false,st:'idle'},vS=t=>{$('#vst').textContent=t;vState(/Listening/.test(t)?'listen':/Thinking/.test(t)?'think':/Speaking/.test(t)?'speak':'idle')};
 function vState(s){V.st=s;const b=$('#vc');['idle','listen','think','speak'].forEach(x=>b.classList.toggle('s-'+x,x===s))}
 const mkUtt=txt=>{const u=new SpeechSynthesisUtterance(txt),L=LANGS[S.lang].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();u.lang=LANGS[S.lang];const v=vs.find(x=>x.voiceURI===S.voice&&x.lang.toLowerCase().startsWith(L))||vs.find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;return u};
+function speakAll(txt,done){const ps=txt.match(/[^.!?।\n]+[.!?।]*\s*/g)||[txt];ps.forEach((p,i)=>{const u=mkUtt(p);if(i===ps.length-1&&done)u.onend=done;speechSynthesis.speak(u)})}
 function fillVoices(){const sel=$('#vvoice');if(!sel||!('speechSynthesis' in window))return;const L=LANGS[S.lang].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(L));
   sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (online)'}</option>`).join(''):`<option value="">Device default (no ${esc(S.lang)} voice installed)</option>`;
   if(vs.length)sel.value=vs.some(v=>v.voiceURI===S.voice)?S.voice:vs[0].voiceURI}
@@ -734,8 +740,8 @@ function vListen(){
   const r=new SR();V.r=r;r.lang=LANGS[S.lang];
   r.onstart=()=>{$('#vc').classList.add('on');vS('Listening…')};r.onend=()=>$('#vc').classList.remove('on');r.onerror=()=>vS('Tap to speak');
   r.onresult=async e=>{const t=e.results[0][0].transcript;$('#vtr').textContent=t;vS('Thinking…');const m=await send(t);if(!V.on||!m)return;
-    const plain=m.text.replace(/\*\*/g,'');$('#vsub').style.display='block';$('#vsub').textContent=plain;vS('Speaking…');V.barged=false;
-    speechSynthesis.cancel();const u=mkUtt(plain);u.onend=()=>{stopBarge();if(V.barged){V.barged=false;return}vS('Tap to speak');if(V.on&&$('#vcont').checked)vListen()};speechSynthesis.speak(u);startBarge()};
+    const plain=m.text.replace(/\*\*/g,'');$('#v112').style.display=m.urg==='emergency'?'inline-flex':'none';$('#vsub').style.display='block';$('#vsub').textContent=plain;vS('Speaking…');V.barged=false;
+    speechSynthesis.cancel();speakAll(plain,()=>{stopBarge();if(V.barged){V.barged=false;return}vS('Tap to speak');if(V.on&&$('#vcont').checked)vListen()});startBarge()};
   r.start()}
 $('#voiceBtn').onclick=()=>{V.on=true;$('#vo').classList.add('on');vS('Tap to speak');$('#vtr').textContent='';$('#vsub').style.display='none';fillVoices();$('#vbarge').value=S.vbarge||'low'};
 $('#vc').onclick=()=>{V.barged=true;speechSynthesis.cancel();stopBarge();needMic(vListen)};
@@ -749,8 +755,8 @@ let aMode='login',pendU=null;
 const msgA=(t,k)=>{const e=$('#aMsg');e.className='msg '+(k||'');e.textContent=t;e.style.display=t?'block':'none'};
 const AE={'auth/email-already-in-use':'That email already has an account. Try logging in.','auth/invalid-email':"That email address doesn't look right.",'auth/weak-password':'Password needs at least 6 characters.','auth/wrong-password':'Incorrect email or password.','auth/invalid-credential':'Incorrect email or password.','auth/user-not-found':'No account with that email. Try signing up.','auth/too-many-requests':'Too many attempts. Wait a bit and try again.','auth/network-request-failed':'Login service unreachable. Check your connection or continue as guest.','auth/unauthorized-domain':'Firebase blocks this web address. Add it under Authentication → Settings → Authorized domains, or continue as guest.'};
 const lib=()=>Promise.race([new Promise(r=>window.__vitalsAuth?r(window.__vitalsAuth):window.addEventListener('vitalsAuthReady',()=>r(window.__vitalsAuth),{once:true})),new Promise((_,j)=>setTimeout(()=>j({code:'auth/network-request-failed'}),7000))]);
-function aTab(m){aMode=m;$('#tLogin').classList.toggle('on',m==='login');$('#tSign').classList.toggle('on',m==='signup');$$('.su').forEach(e=>e.style.display=m==='signup'?'block':'none');$('#aGo').textContent=m==='signup'?'Sign up':'Log in';msgA('');$('#aRe').style.display='none'}
-$('#tLogin').onclick=()=>aTab('login');$('#tSign').onclick=()=>aTab('signup');
+function aTab(m){aMode=m;$('#aPw').autocomplete=m==='signup'?'new-password':'current-password';$('#tLogin').classList.toggle('on',m==='login');$('#tSign').classList.toggle('on',m==='signup');$$('.su').forEach(e=>e.style.display=m==='signup'?'block':'none');$('#aGo').textContent=m==='signup'?'Sign up':'Log in';msgA('');$('#aRe').style.display='none'}
+$('#tLogin').onclick=()=>aTab('login');$('#tSign').onclick=()=>aTab('signup');['aName','aEmail','aPw','aPw2'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
 function startApp(){$('#auth').classList.remove('on');render();draw();if(!S.onboarded)tour()}
 $('#aGuest').onclick=()=>{S.guest=true;save();startApp()};
 $('#aGo').onclick=async()=>{
@@ -764,10 +770,26 @@ $('#aGo').onclick=async()=>{
   }catch(err){msgA(AE[err.code]||`Something went wrong (${err.code||err.message}). You can continue as guest.`,'err')}
   finally{b.disabled=false;b.textContent=aMode==='signup'?'Sign up':'Log in'}};
 $('#aRe').onclick=async()=>{if(!pendU)return;try{const l=await lib();await l.sendEmailVerification(pendU);msgA('Verification email resent. Check your inbox.','ok')}catch(e){msgA(AE[e.code]||'Could not resend. Try again later.','err')}};
-$('#out').onclick=async()=>{S.guest=false;save();try{const l=await lib();await l.signOut(l.auth)}catch(e){}location.reload()};
+$('#out').onclick=async()=>{if(!confirm('Log out? Chats and health notes saved on this device will be cleared.'))return;window.__out=1;try{const l=await lib();await l.signOut(l.auth)}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem(UIK);location.reload()};
 if(S.guest)startApp();
-else lib().then(l=>{let d=0;l.onAuthStateChanged(l.auth,u=>{if(d)return;d=1;if(u&&u.emailVerified){S.name=u.displayName||S.name;save();startApp()}})}).catch(()=>{});
+else lib().then(l=>{let d=0;l.onAuthStateChanged(l.auth,u=>{if(d)return;d=1;if(u&&u.emailVerified){S.name=u.displayName||S.name;save();startApp()}else $('#auth').classList.remove('wait')})}).catch(()=>$('#auth').classList.remove('wait'));
 
+function nextVisitor(){
+ if(!confirm('Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.'))return;
+ try{speechSynthesis.cancel()}catch(e){}
+ if(V.on)$('#vx').click();
+ const k={fbs:S.fbs,theme:S.theme,guest:S.guest,micOk:S.micOk,voice:S.voice,vbarge:S.vbarge,visitors:(S.visitors||0)+1};
+ S=Object.assign(DEF(),k);
+ busy=false;busyConv=null;live='';img=null;thumb=null;rmode=false;repP=false;W={s:0,a:'',sym:[],dur:'',sev:''};
+ $$('input:not([type=file]):not([type=checkbox]),textarea').forEach(x=>{if(!x.closest('#auth'))x.value=''});
+ ['#sres','#bmiOut','#nres','#vtr'].forEach(s=>{$(s).innerHTML=''});
+ $('#vsub').style.display='none';$('#v112').style.display='none';$('#prev').style.display='none';$('#q').style.height='auto';$('#hist').classList.remove('on');
+ showAlert(false);setTheme(S.theme||document.documentElement.dataset.theme);applyA();setLang('English');render();draw();wiz();go('home');tour();
+}
+$('#nextV').onclick=nextVisitor;$('#nextV2').onclick=nextVisitor;
+setInterval(()=>{if(S.day!==today()){rollover();render()}},6e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.day!==today()){rollover();render()}});
+document.documentElement.lang=LANGS[S.lang].split('-')[0];
 render();draw();wiz();if(S.lang!=='English')applyLang();
 </script>
 </body>
