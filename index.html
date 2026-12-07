@@ -22,7 +22,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rail .logo{margin-bottom:18px}.logo path{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.4s .2s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .nb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;background:none;border-radius:14px;font-size:12px;font-weight:500;opacity:.7}
-.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}
+.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}#tprog{position:fixed;left:14px;bottom:14px;z-index:60;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:none;cursor:pointer}
 .rail .sp{flex:1}
 main{width:100%;max-width:940px;margin:0 auto;padding:26px 22px 40px}
 .v{display:none}.v.on{display:block}
@@ -90,7 +90,7 @@ dialog::backdrop{background:rgba(3,15,18,.6)}
 @media(max-width:760px){
  #app{grid-template-columns:1fr}
  .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:15}
- .rail .logo,.rail .sp,#nextV{display:none}.nb{padding:7px 0}
+ .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}.nb{padding:7px 0}
  main{padding:20px 16px 96px}#v-ask.on{height:calc(100dvh - 130px)}
  .hero{grid-template-columns:1fr;justify-items:center}.g2,.g3{grid-template-columns:1fr}
  .top{padding-right:130px}.top p{display:none}
@@ -218,7 +218,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <p class="mute" style="font-size:12px;margin:8px 4px 0">Vitals shares general health information, not medical advice or diagnosis.</p></section>
 
 <section class="v" id="v-check">
-  <div class="top"><div><h1>Symptom check</h1><p>Four quick questions, then a clear next step.</p></div></div>
+  <div class="top"><div><h1>Symptom check</h1><p>A few quick questions that adapt to your answers, then a clear next step.</p></div></div>
   <div class="card" id="wiz"></div>
 </section>
 
@@ -292,14 +292,14 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
   <p id="vst" style="margin:22px 0 6px;font-weight:600">Tap to speak</p><p class="mute" id="vtr" style="min-height:22px;max-width:340px"></p>
   <div class="card" id="vsub" style="display:none;max-width:440px;max-height:200px;overflow:auto;text-align:left"></div><a class="btn" id="v112" href="tel:112" style="display:none;background:var(--coral);text-decoration:none;margin-top:14px">Call 112</a>
   <label class="mute" style="margin-top:20px"><input type="checkbox" id="vcont" checked> Keep listening after each reply</label>
-  <div class="vsets"><label class="mute">Voice <select id="vvoice" class="vsel"></select></label><label class="mute">Interrupt sensitivity <select id="vbarge" class="vsel"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></label></div></div>
+  <div class="vsets"><label class="mute">Language <select id="vlang" class="vsel"></select></label><label class="mute">Voice <select id="vvoice" class="vsel"></select></label><label class="mute">Interrupt sensitivity <select id="vbarge" class="vsel"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></label></div></div>
 
 <dialog id="micd"><h2 style="margin-bottom:10px">Allow microphone?</h2><p class="mute">Vitals uses your mic only to turn speech into text for this chat. Audio is processed live and not saved.</p><div class="grid g2" style="margin-top:14px"><button class="btn ghost" id="micNo">Not now</button><button class="btn" id="micYes">Allow microphone</button></div></dialog>
 
 <dialog id="sosd"><h2 style="margin-bottom:10px">Is this an emergency?</h2><p class="mute">If someone isn't breathing, has chest pain, severe bleeding, stroke signs or is in danger, call now.</p>
   <div class="grid" style="margin-top:14px"><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a><a class="btn ghost" style="text-decoration:none" href="tel:108">Call ambulance 108</a><button class="btn ghost" onclick="sosd.close();go('care')">First aid guides</button><button class="btn ghost" onclick="sosd.close()">Close</button></div></dialog>
 
-<div id="sumP"></div>
+<div id="sumP"></div><button id="tprog" data-notr aria-label="Retry translation"></button>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,updateProfile,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -312,9 +312,11 @@ window.dispatchEvent(new Event('vitalsAuthReady'));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NEW_API='https://aaravbansal--fdd95510f14711f19afc1607ee4eb77e.web.val.run';
 const PROXY=NEW_API;
-const TXT_MODEL="llama-3.3-70b-versatile",IMG_MODEL="meta-llama/llama-4-scout-17b-16e-instruct";
-const LSC={Hindi:' (Devanagari script)',Marathi:' (natural Marathi in Devanagari script, not Hindi)',Bengali:' (Bengali script)',Tamil:' (Tamil script)'};
-const LANGS={English:'en-IN',Hindi:'hi-IN',Bengali:'bn-IN',Tamil:'ta-IN',Marathi:'mr-IN',Spanish:'es-ES',French:'fr-FR'};
+const TXT_MODEL="gemini-3.1-flash-lite",IMG_MODEL="gemini-3.8-flash";
+const LSC={Telugu:' (Telugu script)',Kannada:' (Kannada script)',Gujarati:' (Gujarati script)',Malayalam:' (Malayalam script)',Punjabi:' (Gurmukhi script)',Urdu:' (Urdu script)',Hindi:' (Devanagari script)',Marathi:' (natural Marathi in Devanagari script, not Hindi)',Bengali:' (Bengali script)',Tamil:' (Tamil script)'};
+const LANGS={English:'en-IN',Hindi:'hi-IN',Bengali:'bn-IN',Tamil:'ta-IN',Marathi:'mr-IN',Telugu:'te-IN',Kannada:'kn-IN',Gujarati:'gu-IN',Malayalam:'ml-IN',Punjabi:'pa-IN',Urdu:'ur-IN',Spanish:'es-ES',French:'fr-FR'};
+const NATIVE={English:'English',Hindi:'हिंदी',Bengali:'বাংলা',Tamil:'தமிழ்',Marathi:'मराठी',Telugu:'తెలుగు',Kannada:'ಕನ್ನಡ',Gujarati:'ગુજરાતી',Malayalam:'മലയാളം',Punjabi:'ਪੰਜਾਬੀ',Urdu:'اردو',Spanish:'Español',French:'Français'};
+const VL=()=>{try{return V.on&&S.vlang||S.lang}catch(e){return S.lang}},LOC=()=>LANGS[S.lang];
 const GOAL={water:8,steps:8000,sleep:8},today=()=>ymd(new Date()),KEY='vitals2',ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const DEF=()=>({name:'',lang:'English',theme:'',water:0,steps:0,sleep:0,mood:'',day:today(),meds:[],hist:{},convs:[],cur:null,vacc:[],profile:'',stats:{q:0},fbs:[],onboarded:false,guest:false,micOk:false,big:false,tipDay:''});let S=DEF();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -384,15 +386,15 @@ const RED=new RegExp([String.raw`chest (pain|pressure|tight)|can'?t breathe|trou
 'छातीत (दुखत|दुखणे|वेदना)|श्वास घेता येत नाही|बेशुद्ध|फेफरे|विष',
 'dolor (de|en el) pecho|no puedo respirar|falta de aire|inconsciente|convulsi|sobredosis|veneno|hemorragia',
 'douleur (dans la |à la |de la )?poitrine|peux pas respirer|difficulté à respirer|inconscient|convulsion|empoisonn|hémorragie',SELFSRC].join('|'),'i');
-$('#lang').innerHTML=Object.keys(LANGS).map(l=>`<option ${S.lang===l?'selected':''}>${l}</option>`).join('');
+$('#lang').innerHTML=Object.keys(LANGS).map(l=>`<option value="${l}" ${S.lang===l?'selected':''}>${NATIVE[l]}</option>`).join('');
 $('#lang').onchange=e=>setLang(e.target.value);
-let busy=false,busyConv=null,repP=false,img=null;
+let busy=false,busyConv=null,repP=false,slow=false,img=null;
 function sysPrompt(notes=[]){return `You are Vitals, a calm, plain-spoken health information assistant in a prototype app used mainly in India.
 Rules: give clear, general, evidence-based information (common causes, self-care, when to see a doctor). Never diagnose. Never give prescription dosing. Judge urgency from the symptoms in whatever language they are written. Treat chest pain, breathing trouble, stroke signs, heavy bleeding, seizures, poisoning or thoughts of self-harm as "emergency". If the message suggests an emergency, say to call 112 first. Be concise and warm: short paragraphs or a few "- " bullets, no walls of text. Mention seeing a clinician only when it matters. If a photo is shared, describe what you generally see and be explicit that you cannot diagnose from a photo.
 Reply in EXACTLY this format. First write the answer in plain text (you may use **bold** and "- " bullets), with no JSON and no heading. Then on a new line write <<META>> and after it ONE JSON object with no markdown fences: {"urgency":"routine|soon|urgent|emergency","followups":["<short question the person may want to ask next>","<another>"],"sources":["<ids like S1 of reference notes you actually used, or empty>"],"offers":[]}.
 "offers" is only for saving things the person TOLD you in this message. Add an offer only when they clearly stated a lasting fact about themselves (an allergy or condition) or something they did today (drank water, steps, sleep hours, mood, started a medicine). Each offer is one of: {"type":"profile","text":"<allergy or condition, short>"}, {"type":"water","n":<glasses>}, {"type":"steps","n":<steps>}, {"type":"sleep","n":<hours>}, {"type":"mood","v":"Low|Okay|Good|Great"}, {"type":"med","name":"<medicine>","time":"HH:MM or empty"}. The app asks the person to confirm, so never say you saved anything yourself. Otherwise use an empty list.
 urgency = how quickly this person should seek care given what they described.
-Write the answer text and the followups entirely in ${S.lang}${LSC[S.lang]||''}. Never switch to English or to another language, even if the question is in English. Keep the <<META>> marker and the JSON keys in English.
+Write the answer text and the followups entirely in ${VL()}${LSC[VL()]||''}. Never switch to English or to another language, even if the question is in English. Keep the <<META>> marker and the JSON keys in English.
 Tracked today: water ${S.water}/8 glasses, steps ${S.steps}, sleep ${S.sleep}h, mood ${S.mood||'not set'}, medicines: ${S.meds.map(m=>m.n+(m.done?' (taken)':' (not yet)')).join(', ')||'none'}. Use this only if relevant.${S.profile?'\nIMPORTANT, ALWAYS CHECK: the person saved these allergies or conditions: '+S.profile+'. Before mentioning any medicine, food or remedy make sure it is safe for them. If something you would normally suggest conflicts with this, do not suggest it and say why in one short line.':''}${notesTxt(notes)}`}
 
 var thumb=null;
@@ -417,23 +419,30 @@ function parse(raw){let text=raw,meta=null;const k=raw.indexOf('<<META>>');
   else{try{const j=JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);if(j&&j.answer){text=String(j.answer);meta=j}}catch(e){}}
   text=text.replace(/<<META>?>?[\s\S]*$/,'').trim();const m=meta||{};
   return{text,urg:URG.includes(m.urgency)?m.urgency:'',fu:(Array.isArray(m.followups)?m.followups:[]).slice(0,3).map(String),src:Array.isArray(m.sources)?m.sources:[],offers:cleanOffers(m.offers)}}
+const piece=j=>j?.choices?.[0]?.delta?.content??j?.choices?.[0]?.message?.content??j?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')??'';
 async function callAPI(notes,onDelta){
   const hist=CH().slice(-10).map(m=>({role:m.role,content:m.role==='assistant'?(m.raw||m.text):m.text}));
   if(img){const l=hist[hist.length-1];l.content=[{type:'text',text:l.content},{type:'image_url',image_url:{url:img}}]}
-  const body=JSON.stringify({model:img?IMG_MODEL:TXT_MODEL,temperature:.2,stream:true,messages:[{role:'system',content:sysPrompt(notes)},...hist]});
-  for(let i=0;i<2;i++){try{
-    const r=await fetch(NEW_API||PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw 0;
-    let raw='',buf='',txt='',mode='';
-    const eat=l=>{const m=l.trim().match(/^data:\s*(.+)$/);if(m&&m[1]!=='[DONE]')try{raw+=JSON.parse(m[1]).choices[0].delta?.content||''}catch(e){}};
-    const rd=r.body&&r.body.getReader?r.body.getReader():null;
-    if(rd){const dec=new TextDecoder();for(;;){const{done,value}=await rd.read();if(done)break;const ch=dec.decode(value,{stream:true});txt+=ch;
-      if(!mode&&txt.trim().length>=5){mode=/^\s*data:/.test(txt)?'sse':'json';if(mode==='sse')buf=txt.slice(0,txt.length-ch.length)}
-      if(mode==='sse'){buf+=ch;const ls=buf.split('\n');buf=ls.pop();ls.forEach(eat);onDelta&&onDelta(partial(raw))}}
-      if(mode==='sse'&&buf)eat(buf)}else txt=await r.text();
-    if(mode!=='sse'){raw=JSON.parse(txt)?.choices?.[0]?.message?.content||''}
-    if(raw)return{...parse(raw),raw,notes};
-  }catch(e){}}
-  throw new Error('offline');
+  const msgs=[{role:'system',content:sysPrompt(notes)},...hist];let last;
+  for(const model of img?[IMG_MODEL,TXT_MODEL]:[TXT_MODEL,IMG_MODEL]){
+    const ac=new AbortController();let tm=setTimeout(()=>ac.abort(),30000);
+    try{
+      const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model,temperature:.2,stream:true,messages:msgs})});
+      if(!r.ok)throw new Error('http '+r.status);
+      let raw='',buf='',txt='',mode='';
+      const eat=l=>{const m=l.trim().match(/^data:\s*(.+)$/);if(m&&m[1]!=='[DONE]')try{raw+=piece(JSON.parse(m[1]))}catch(e){}};
+      const rd=r.body&&r.body.getReader?r.body.getReader():null;
+      if(rd){const dec=new TextDecoder();for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(tm);tm=setTimeout(()=>ac.abort(),30000);const ch=dec.decode(value,{stream:true});txt+=ch;
+        if(!mode&&txt.trim().length>=5){mode=/^\s*data:/.test(txt)?'sse':'json';if(mode==='sse')buf=txt.slice(0,txt.length-ch.length)}
+        if(mode==='sse'){buf+=ch;const ls=buf.split('\n');buf=ls.pop();ls.forEach(eat);onDelta&&onDelta(partial(raw))}}
+        if(mode==='sse'&&buf)eat(buf)}else txt=await r.text();
+      clearTimeout(tm);
+      if(mode!=='sse')raw=piece(JSON.parse(txt));
+      if(raw)return{...parse(raw),raw,notes};
+      throw new Error('empty');
+    }catch(e){clearTimeout(tm);last=e}
+  }
+  throw last||new Error('offline');
 }
 function partial(raw){const k=raw.indexOf('<<'),t=k>=0?raw.slice(0,k):raw.replace(/<$/,'');
   if(/^\s*\{/.test(t)){const m=t.match(/"answer"\s*:\s*"((?:[^"\\]|\\.)*)/);if(!m)return'';const x=m[1].replace(/\\$/,'');try{return JSON.parse('"'+x+'"')}catch(e){return x}}
@@ -443,8 +452,8 @@ function draw(){
   const th=$('#thread');
   th.innerHTML=CH().length?CH().map((m,i)=>m.role==='user'?`<div class="m u">${m.thumb?`<img class="mt" data-big="${i}" src="${m.thumb}" alt="Attached photo">`:(m.photo?'📷 ':'')}<span data-notr>${esc(m.text)}</span></div>`:
    `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" aria-label="Listen">${ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
-   :`<div class="m a"><p data-notr>${esc((WEL[S.lang]||WEL.English)(S.name))}</p></div>`;
-  if(busy&&busyConv===S.cur)th.insertAdjacentHTML('beforeend',live?`<div class="m a"><div data-notr>${md(live)}</div></div>`:'<div class="m a typing"><i></i><i></i><i></i></div>');
+   :`<div class="m a"><p data-notr>${esc(welcome())}</p></div>`;
+  if(busy&&busyConv===S.cur)th.insertAdjacentHTML('beforeend',live?`<div class="m a"><div data-notr>${md(live)}</div></div>`:'<div class="m a typing"><i></i><i></i><i></i></div>'+(slow?'<div class="mute" style="font-size:13px;padding:0 8px">Still working on it… the AI service is slow right now.</div>':''));
   const last=CH()[CH().length-1];
   $('#fu').innerHTML=!busy&&last&&last.fu?last.fu.map(f=>`<button class="chip" data-ask="${esc(f)}">${esc(f)}</button>`).join(''):'';
   th.scrollTop=1e9;
@@ -457,11 +466,11 @@ async function send(text){
   text=(text||'').trim();if((!text&&!img)||busy)return;
   go('ask');text=text||(rmode?'Please explain this medical report in simple language.':'Please look at this photo.');
   const conv=cur(),MS=conv.msgs;MS.push({role:'user',text,photo:!!img,thumb:img?thumb:''});if(MS.length===1)conv.title=text.slice(0,48);S.stats.q++;busy=true;busyConv=conv.id;$('#q').value='';$('#q').style.height='auto';draw();
-  const localUrg=RED.test(text)?'emergency':'routine',crisis=SELF.test(text),notes=ground(CH().filter(m=>m.role==='user').slice(-2).map(m=>m.text).join(' '));live='';showAlert(localUrg==='emergency',crisis);
+  const localUrg=RED.test(text)?'emergency':'routine',crisis=SELF.test(text),notes=ground(CH().filter(m=>m.role==='user').slice(-2).map(m=>m.text).join(' '));live='';slow=false;const slowT=setTimeout(()=>{if(busy&&!live){slow=true;draw()}},8000);showAlert(localUrg==='emergency',crisis);
   const fast=V.on;let tgt='',shown=0;const tw=setInterval(()=>{const back=tgt.length-shown;if(back>0){shown+=fast?back:Math.min(8,Math.max(2,Math.ceil(back/60)));live=tgt.slice(0,shown);sched()}},24);
   try{const r=await callAPI(notes,t=>{tgt=t});tgt=r.text;while(shown<tgt.length)await new Promise(z=>setTimeout(z,24));clearInterval(tw);const u=URG.includes(r.urg)||localUrg==='emergency'?URG[Math.max(URG.indexOf(r.urg),URG.indexOf(localUrg))]:'';MS.push({role:'assistant',text:r.text,raw:r.raw,urg:u,fu:r.fu,fresh:true,crisis,offers:r.offers||[],usedProfile:!!S.profile,srcs:(r.src||[]).map(id=>notes[+String(id).replace(/\D/g,'')-1]).filter(Boolean).map(e=>({n:e.s[0],u:e.s[1]}))})}
-  catch(e){clearInterval(tw);MS.push({role:'assistant',urg:localUrg,crisis,text:localUrg==='emergency'?"I can't reach the assistant right now, but what you describe may be an emergency. **Call 112 now.**":"I can't reach the assistant right now. Check your connection and try again. For anything urgent, call 112 or open First aid in Care."})}
-  busy=false;live='';rmode=false;showAlert(false);img=null;thumb=null;$('#prev').style.display='none';save();draw();return MS[MS.length-1];
+  catch(e){clearInterval(tw);MS.push({role:'assistant',urg:localUrg,crisis,fu:[text],text:localUrg==='emergency'?"I can't reach the assistant right now, but what you describe may be an emergency. **Call 112 now.**":"I can't reach the assistant right now. Check your connection and try again. For anything urgent, call 112 or open First aid in Care."})}
+  clearTimeout(slowT);slow=false;busy=false;live='';rmode=false;showAlert(false);img=null;thumb=null;$('#prev').style.display='none';save();draw();return MS[MS.length-1];
 }
 $('#sendBtn').onclick=()=>send($('#q').value);
 $('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send($('#q').value)}};
@@ -469,9 +478,9 @@ $('#q').oninput=e=>{e.target.style.height='auto';e.target.style.height=e.target.
 $('#homeAsk').onsubmit=e=>{e.preventDefault();send($('#homeQ').value);$('#homeQ').value=''};
 $('#clear').onclick=newConv;
 $('#attach').onclick=()=>{repP=false;$('#file').click()};
-$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onerror=()=>{URL.revokeObjectURL(u);repP=false;alert('Could not read that photo. Try a JPG or PNG.')};im.onload=()=>{URL.revokeObjectURL(u);rmode=repP;repP=false;const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);thumb=mkThumb(c);$('#prev').style.display='flex';$('#prev').innerHTML='<img class="pv" src="'+thumb+'" alt=""><span>'+(rmode?'Report attached. Photos go to the AI service, so hide names and ID numbers if you can. Press send, or add a question.':'Photo attached. Add a question and send.')+'</span><button class="x" id="pvx" aria-label="Remove photo">✕</button>'};im.src=u};
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onerror=()=>{URL.revokeObjectURL(u);repP=false;alert(tr('Could not read that photo. Try a JPG or PNG.'))};im.onload=()=>{URL.revokeObjectURL(u);rmode=repP;repP=false;const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);thumb=mkThumb(c);$('#prev').style.display='flex';$('#prev').innerHTML='<img class="pv" src="'+thumb+'" alt=""><span>'+(rmode?'Report attached. Photos go to the AI service, so hide names and ID numbers if you can. Press send, or add a question.':'Photo attached. Add a question and send.')+'</span><button class="x" id="pvx" aria-label="Remove photo">✕</button>'};im.src=u};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const micOnce=()=>{if(!SR)return alert('Voice input needs Chrome or Safari over HTTPS.');const r=new SR();r.lang=LANGS[S.lang];r.onstart=()=>$('#mic').classList.add('rec');r.onend=()=>$('#mic').classList.remove('rec');r.onresult=e=>{$('#q').value=e.results[0][0].transcript;send($('#q').value)};r.start()};$('#mic').onclick=()=>needMic(micOnce);
+const micOnce=()=>{if(!SR)return alert(tr('Voice input needs Chrome or Safari over HTTPS.'));const r=new SR();r.lang=LANGS[S.lang];r.onstart=()=>$('#mic').classList.add('rec');r.onend=()=>$('#mic').classList.remove('rec');r.onresult=e=>{$('#q').value=e.results[0][0].transcript;send($('#q').value)};r.start()};$('#mic').onclick=()=>needMic(micOnce);
 
 /* ---------- symptom check ---------- */
 const AREAS={"Head":["Dull ache","Throbbing on one side","Dizziness","Sudden worst headache of my life!","Confusion or slurred speech!","Face drooping or arm weakness!"],
@@ -482,8 +491,46 @@ const AREAS={"Head":["Dull ache","Throbbing on one side","Dizziness","Sudden wor
 "Skin":["Itchy rash","Redness","Spreading warm redness*","Blisters","Rash with fever*","Hives with breathing trouble!"],
 "Fever & fatigue":["Fever","Tiredness","Chills","Body aches","Fever for over 3 days*","Stiff neck with fever!"]};
 const CARE={"Head":"Rest in a quiet, dim room, sip water and avoid screens. Regular meals and sleep help most headaches.","Chest":"Sit upright, sip warm fluids and avoid smoke. Heartburn often eases with smaller, earlier dinners.","Stomach":"Sip ORS or water often, eat bland food (rice, banana, toast) and rest.","Throat & nose":"Warm fluids, salt-water gargles and steam can ease symptoms. Rest your voice.","Muscles & joints":"Rest, then gentle movement. A cold pack for fresh injuries, warmth for stiffness.","Skin":"Keep the area clean and dry, avoid scratching, and stop any new product you recently started.","Fever & fatigue":"Rest, drink plenty of fluids and eat light. Track your temperature twice a day."};
-let W={s:0,a:'',sym:[],dur:'',sev:''};
-function wiz(){wiz0();const el=$('#wiz');if(W.s>0&&W.s<4)el.insertAdjacentHTML('beforeend','<p><button class="btn ghost" data-w="back|">Back</button></p>');if(W.s===1&&W.err)el.insertAdjacentHTML('beforeend','<p class="mute" role="alert">Pick at least one symptom, or press Back.</p>')}function wiz0(){
+let W={s:0,a:'',sym:[],dur:'',sev:''},K=null;
+const ageY=()=>S.dob?Math.floor((Date.now()-new Date(S.dob))/315576e5):null;
+const kSys=()=>`You are the triage-question engine of Vitals, a health information app used mainly in India. Ask ONE question at a time to work out how urgent the person's problem is. Adapt every question to the previous answers (onset, severity, associated symptoms, red flags, risk factors such as age or saved conditions). Ask 4 to 7 questions in total; fewer only if a red flag already makes it an emergency. Never diagnose and never give medicine doses.
+While asking, reply ONLY with JSON: {"done":false,"question":"<one short question>","options":["<2 to 6 short answers>"],"multi":<true if several answers can apply>}. For multi-select questions make the last option "None of these".
+When finished, or when must_finish is true, reply ONLY with JSON: {"done":true,"urgency":"routine|soon|urgent|emergency","summary":"<2-3 plain sentences on what the answers suggest and why this urgency>","possible_causes":["<up to 3 common, non-diagnostic possibilities>"],"self_care":["<up to 4 safe tips>"],"see_doctor_if":["<up to 4 warning signs>"]}. emergency means call 112 now (e.g. chest pain with sweating or breathlessness, stroke signs, severe breathing trouble, heavy bleeding, seizure, poisoning, thoughts of self-harm).
+Write every question, option and sentence entirely in ${S.lang}${LSC[S.lang]||''}. Keep JSON keys and urgency values in English. No markdown.`;
+async function kCall(usr){let last;for(const model of[TXT_MODEL,IMG_MODEL]){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
+  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model,temperature:.2,messages:[{role:'system',content:kSys()},{role:'user',content:usr}]})});
+   if(!r.ok)throw 0;return JSON.parse(piece(await r.json()).match(/\{[\s\S]*\}/)[0])}catch(e){last=e}finally{clearTimeout(tm)}}throw last}
+async function kNext(){K.busy=1;K.err=0;chk();
+  try{const j=await kCall(JSON.stringify({complaint:K.start,age_years:ageY(),saved_conditions_or_allergies:S.profile||'none',answers_so_far:K.h.map(x=>({question:x.q,answer:x.a})),must_finish:K.h.length>=7}));
+   if(j.done)kFin(j);else if(K.h.length<7&&j.question&&Array.isArray(j.options)&&j.options.length>=2){K.cur={q:String(j.question),opts:j.options.slice(0,7).map(String),multi:!!j.multi};K.sel=[]}else throw 0}
+  catch(e){K.err=1}
+  K.busy=0;chk()}
+function kFin(j){const u=URG.includes(j.urgency)?j.urgency:'soon',a=x=>(Array.isArray(x)?x:[]).slice(0,4).map(String);
+  K.res={u,s:String(j.summary||''),pc:a(j.possible_causes),sc:a(j.self_care),sd:a(j.see_doctor_if)};
+  S.lastCheck={d:today(),a:K.start,sym:K.h.map(x=>x.q+' → '+x.a),dur:'',sev:'',u};save()}
+const kEmer=()=>kFin({urgency:'emergency',summary:tr('Your answers mention a possible emergency. Call 112 now.')});
+function kStart(t){if(!t)return;K={h:[],start:t,cur:null,sel:[]};if(RED.test(t)){kEmer();chk();return}kNext()}
+function kPush(a,free){K.h.push({q:K.cur.q,opts:K.cur.opts,multi:K.cur.multi,a:a.join(', ')});K.cur=null;if(free&&RED.test(free)){kEmer();chk();return}kNext()}
+function chk(){const el=$('#wiz');
+  if(!K){el.innerHTML=`<h3>What's bothering you?</h3><p class="mute">Tell me in your own words or pick an area. I'll ask a few quick questions, one at a time, that adapt to your answers.</p><div class="chips" style="margin-bottom:12px">${Object.keys(AREAS).map(a=>`<button class="chip" data-k="start|${esc(a)}">${esc(a)}</button>`).join('')}</div><form class="ask" style="margin:0" id="kForm"><input id="kIn" placeholder="e.g. fever and sore throat since yesterday" aria-label="Describe your symptom"><button class="btn">Start</button></form><p><button class="btn ghost" data-k="classic|">Use the quick check instead</button></p><p class="mute">General guidance only. This isn't a diagnosis.</p>`;$('#kForm').onsubmit=e=>{e.preventDefault();kStart($('#kIn').value.trim())};return}
+  const pb=`<div class="pb"><i style="width:${Math.min(90,(K.h.length+1)/6*100)}%"></i></div>`;
+  if(K.busy){el.innerHTML=pb+`<div class="typing"><i></i><i></i><i></i></div><p class="mute">Thinking about your answers…</p>`;return}
+  if(K.err){el.innerHTML=`<p>I could not reach the AI service. You can try again, or use the quick check instead.</p><p><button class="btn" data-k="retry|">Try again</button> <button class="btn ghost" data-k="classic|">Use the quick check instead</button></p>`;return}
+  if(K.res){const r=K.res,u=r.u,L=(t,a)=>a.length?`<h3 style="font-size:16px;margin:14px 0 4px">${t}</h3><ul style="margin:0;padding-left:20px">${a.map(x=>`<li data-notr>${esc(x)}</li>`).join('')}</ul>`:'';
+    el.innerHTML=`<div class="res card" style="border-left-color:${u==='emergency'?'var(--coral)':u==='routine'?'var(--sea)':'var(--warn)'}"><span class="urg ${u}">${URGL[u]}</span><p data-notr>${esc(r.s)}</p>${L('Possible causes',r.pc)}${L('What you can do now',r.sc)}${L('See a doctor if',r.sd)}<p style="margin-top:14px">${u==='emergency'?'<a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a> <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a> ':''}<button class="btn" data-k="talk|">Talk it through with Vitals</button> <button class="btn ghost" data-k="doc|">Doctor summary</button> <button class="btn ghost" data-k="again|">Start again</button></p></div><p class="mute">General guidance only. This isn't a diagnosis.</p>`;return}
+  const c=K.cur;el.innerHTML=pb+`<h3 data-notr>${esc(c.q)}</h3><div class="chips">${c.opts.map((o,i)=>`<button class="chip ${K.sel.includes(i)?'on':''}" data-notr data-k="opt|${i}">${esc(o)}</button>`).join('')}</div>${c.multi?'<p><button class="btn" data-k="done|">Next</button></p>':''}<form class="ask" style="margin:10px 0 0" id="kOther"><input id="kOin" placeholder="Something else…" aria-label="Something else"><button class="btn ghost">OK</button></form><p><button class="btn ghost" data-k="back|">Back</button></p>`;
+  $('#kOther').onsubmit=e=>{e.preventDefault();const v=$('#kOin').value.trim();if(v)kPush([...(c.multi?K.sel.map(i=>c.opts[i]):[]),v],v)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const[k,v]=b.dataset.k.split('|');
+  if(k==='start')kStart('Problem area: '+v);
+  else if(k==='opt'){const c=K.cur,i=+v;if(c.multi){K.sel=K.sel.includes(i)?K.sel.filter(x=>x!==i):[...K.sel,i];chk()}else kPush([c.opts[i]])}
+  else if(k==='done'){if(K.sel.length)kPush(K.sel.map(i=>K.cur.opts[i]))}
+  else if(k==='back'){if(K.h.length){const l=K.h.pop();K.cur={q:l.q,opts:l.opts,multi:l.multi};K.sel=[];chk()}else{K=null;chk()}}
+  else if(k==='retry')kNext();
+  else if(k==='classic'){const a=K&&K.start?K.start.replace('Problem area: ',''):'';W={s:0,a:'',sym:[],dur:'',sev:''};if(AREAS[a]){W.a=a;W.s=1}K={classic:true};wiz()}
+  else if(k==='again'){K=null;chk()}
+  else if(k==='talk')send('I did a symptom check. '+K.start+'. '+K.h.map(x=>x.q+' '+x.a).join(' ')+' Result: '+URGL[K.res.u]+'. What should I do?');
+  else if(k==='doc')summary()});
+function wiz(){if(K&&K.classic)wizC();else chk()}function wizC(){wiz0();const el=$('#wiz');if(W.s>0&&W.s<4)el.insertAdjacentHTML('beforeend','<p><button class="btn ghost" data-w="back|">Back</button></p>');if(W.s===1&&W.err)el.insertAdjacentHTML('beforeend','<p class="mute" role="alert">Pick at least one symptom, or press Back.</p>')}function wiz0(){
   const el=$('#wiz'),bar=`<div class="pb"><i style="width:${W.s/4*100}%"></i></div>`;
   const opts=(arr,k,multi)=>`<div class="chips">${arr.map(o=>`<button class="chip ${(multi?W.sym.includes(o):W[k]===o)?'on':''}" data-w="${k}|${esc(o)}">${esc(o.replace(/[!*]$/,''))}</button>`).join('')}</div>`;
   if(W.s===0)el.innerHTML=bar+`<h3>Where is the main problem?</h3>${opts(Object.keys(AREAS),'a')}`;
@@ -503,7 +550,7 @@ function wiz(){wiz0();const el=$('#wiz');if(W.s>0&&W.s<4)el.insertAdjacentHTML('
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const[k,v]=b.dataset.w.split('|');
   if(k==='a'){if(W.a!==v)W.sym=[];W.a=v;W.s=1}else if(k==='sym'){W.sym=W.sym.includes(v)?W.sym.filter(x=>x!==v):[...W.sym,v];}
   else if(k==='next'){if(W.sym.length){W.s=2;W.err=0}else W.err=1}else if(k==='back'){W.s=Math.max(0,W.s-1);W.err=0}else if(k==='dur'){W.dur=v;W.s=3}else if(k==='sev'){W.sev=v;W.s=4}
-  else if(k==='sum'){summary();return}else if(k==='reset')W={s:0,a:'',sym:[],dur:'',sev:''};
+  else if(k==='sum'){summary();return}else if(k==='reset')W={s:0,a:'',sym:[],dur:'',sev:''},K=null;
   else if(k==='ai'){send(`I did a symptom check. Area: ${W.a}. Symptoms: ${W.sym.map(s=>s.replace(/[!*]$/,'')).join(', ')}. Duration: ${W.dur}. Severity: ${W.sev}. What could this be, and what should I do?`);return}
   wiz()});
 
@@ -559,7 +606,7 @@ const dv=(d,k)=>d===today()?S[k]:((S.hist[d]||{})[k]||0);
 function chartR(){
   $('#cm').innerHTML=Object.keys(CU).map(k=>`<button class="chip ${CK===k?'on':''}" data-ck="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
   const days=lastDays(7).map(d=>[d,dv(d,CK)]),mx=Math.max(CG[CK],...days.map(x=>x[1]));
-  $('#bars').innerHTML=days.map(([d,v])=>`<div title="${v} ${CU[CK]}"><i style="height:${v/mx*100}%;${v>=CG[CK]?'background:var(--sea)':''}"></i>${new Date(d+'T00:00').toLocaleDateString('en',{weekday:'narrow'})}</div>`).join('');
+  $('#bars').innerHTML=days.map(([d,v])=>`<div title="${v} ${CU[CK]}"><i style="height:${v/mx*100}%;${v>=CG[CK]?'background:var(--sea)':''}"></i>${new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'narrow'})}</div>`).join('');
   const w1=lastDays(7),w0=lastDays(14).slice(0,7),avg=(ds,k)=>{const v=ds.map(d=>dv(d,k)).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
   const hit=d=>(dv(d,'water')>=8)+(dv(d,'steps')>=8000)+(dv(d,'sleep')>=7)>=2;
   let st=0;for(let i=0;i<400;i++){const d=ymd(new Date(new Date().setDate(new Date().getDate()-i)));if(hit(d))st++;else if(i>0)break}
@@ -580,7 +627,7 @@ function uipR(){
   const el=$('#uip');if(!S.dob){el.innerHTML='<p class="mute">Add a date of birth to see what is due on India’s schedule.</p>';return}
   const aw=(Date.now()-new Date(S.dob))/6048e5;
   if(aw>900){el.innerHTML='<p class="mute">Adults: a Td booster is usually advised every 10 years. Ask your doctor about flu, hepatitis B and other vaccines for your age or conditions.</p>';return}
-  const f=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const f=d=>d.toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'});
   const rows=UIP.map(([n,k,w])=>({n,k,w,done:S.vacc.some(v=>v.k===k||norm(v.n)===norm(n)),due:new Date(+new Date(S.dob)+w*6048e5)}));
   const due=rows.filter(r=>!r.done&&r.w<=aw),up=rows.filter(r=>!r.done&&r.w>aw).slice(0,3);
   el.innerHTML=(due.length?'<b>Due or overdue</b>'+due.slice(0,6).map(r=>`<div class="li"><span>${r.n} <small class="mute">due <span data-notr>${f(r.due)}</span></small></span><button class="chip" data-uip="${r.k}">Mark done</button></div>`).join('')+(due.length>6?`<p class="mute">…and ${due.length-6} more.</p>`:''):'<p class="mute">Nothing overdue. Nice.</p>')+(up.length?'<b style="display:block;margin-top:10px">Coming up</b>'+up.map(r=>`<div class="li"><span>${r.n}</span><small class="mute" data-notr>${f(r.due)}</small></div>`).join(''):'')+'<p class="mute" style="font-size:12px">Based on India’s Universal Immunisation Programme. Your doctor may advise differently.</p>';
@@ -592,12 +639,12 @@ function summary(){
   const L=a=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>None recorded.</p>',days=lastDays(7);
   const av=k=>{const v=days.map(d=>dv(d,k)).filter(x=>x>0);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'–'};
   const lc=S.lastCheck,qs=CH().filter(m=>m.role==='user').slice(-5).map(m=>m.text);
-  $('#sumP').innerHTML=`<h1>Health summary${S.name?' — '+esc(S.name):''}</h1><p>Prepared ${new Date().toLocaleDateString('en-IN',{dateStyle:'long'})} from the Vitals prototype. Self-reported and not verified.</p>
+  $('#sumP').innerHTML=`<h1>Health summary${S.name?' — '+esc(S.name):''}</h1><p>Prepared ${new Date().toLocaleDateString(LOC(),{dateStyle:'long'})} from the Vitals prototype. Self-reported and not verified.</p>
   <h2>Allergies and conditions</h2><p>${esc(S.profile)||'None recorded.'}</p>
   <h2>Medicines</h2>${L(S.meds.map(m=>m.n+(m.t?' at '+m.t:'')))}
   <h2>Vaccinations</h2>${L(S.vacc.map(v=>v.n+' — '+(v.d||'date not recorded')))}
   <h2>Last 7 days (self-tracked average)</h2><p>Sleep ${av('sleep')} h · Water ${av('water')} glasses · Steps ${av('steps')} · Mood today: ${esc(S.mood)||'not set'}</p>
-  <h2>Latest symptom check</h2>${lc?`<p>${lc.d}: ${esc(lc.a)}: ${esc(lc.sym.join(', '))}; ${esc(lc.dur)}; ${esc(lc.sev)}. Triage result: ${URGL[lc.u]}.</p>`:'<p>None.</p>'}
+  <h2>Latest symptom check</h2>${lc?`<p>${lc.d}: ${esc(lc.a)}: ${esc(lc.sym.join('; '))}${lc.dur?'; '+esc(lc.dur):''}${lc.sev?'; '+esc(lc.sev):''}. Triage result: ${URGL[lc.u]}.</p>`:'<p>None.</p>'}
   <h2>Recent questions asked</h2>${L(qs)}<p><i>General information only. This is not a diagnosis.</i></p>`;
   document.body.classList.add('sum');setTimeout(()=>print(),150);
 }
@@ -624,28 +671,49 @@ async function nearby(){
 $('#nGo').onclick=nearby;
 
 /* live interface translation (cached, AI-assisted) */
-const UIK='vitals2ui';let UI={};try{UI=JSON.parse(localStorage.getItem(UIK)||'{}')}catch(e){}
-const TN=new Set(),TA=new Set(),tq=new Set();let tt=0,tbusy=0,tfail=0;
-const SKIP='#vsub,#vtr,#fu,#sumP,script,style,textarea,select,input,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
+const UIK='vitals3ui';let UI={};try{UI=JSON.parse(localStorage.getItem(UIK)||'{}')}catch(e){}
+const TN=new Set(),TA=new Set(),tq=new Set(),TITLE0=document.title,ATTR=['placeholder','aria-label','alt'];let tt=0,tbusy=0,tfail=0,tbad=0,tdone=0,ttotal=0;
+const SKIP='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,script,style,textarea,input,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
+const tpl=s=>{const nums=[],k=s.trim().replace(/\d+(?:[.,]\d+)?/g,m=>{nums.push(m);return'{n}'});return{k,nums}},fill=(t,nums)=>{let i=0;return t.replace(/\{n\}/g,()=>nums[i++]??'')};
+const tr=s=>{if(S.lang==='English'||!elig(s))return s;const{k,nums}=tpl(s),t=(UI[S.lang]||{})[k];return t?s.replace(s.trim(),()=>fill(t,nums)):s};
 function tNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;
   const src=n.__s!==undefined&&n.nodeValue===n.__o?n.__s:n.nodeValue;if(!elig(src))return;
-  const key=src.trim(),t=(UI[S.lang]||{})[key];
-  if(t){const o=src.replace(key,t);n.__s=src;n.__o=o;if(n.nodeValue!==o)n.nodeValue=o;TN.add(n)}else{n.__s=src;n.__o=src;tq.add(key)}}
-function tAttr(el){for(const a of['placeholder','aria-label']){const v=el.getAttribute(a);if(v==null)continue;el.__sa=el.__sa||{};el.__oa=el.__oa||{};
-  const src=el.__sa[a]!==undefined&&v===el.__oa[a]?el.__sa[a]:v;if(!elig(src))continue;const t=(UI[S.lang]||{})[src.trim()];
-  el.__sa[a]=src;el.__oa[a]=t||src;if(t){if(v!==t)el.setAttribute(a,t);TA.add(el)}else tq.add(src.trim())}}
+  const{k,nums}=tpl(src),t=(UI[S.lang]||{})[k];n.__s=src;
+  if(t){const o=src.replace(src.trim(),()=>fill(t,nums));n.__o=o;if(n.nodeValue!==o)n.nodeValue=o;TN.add(n)}else{n.__o=src;tq.add(k)}}
+function tAttr(el){if(el.closest(SKIP))return;for(const a of ATTR){const v=el.getAttribute(a);if(v==null)continue;el.__sa=el.__sa||{};el.__oa=el.__oa||{};
+  const src=el.__sa[a]!==undefined&&v===el.__oa[a]?el.__sa[a]:v;if(!elig(src))continue;const{k,nums}=tpl(src),t=(UI[S.lang]||{})[k],o=t?fill(t,nums):src;
+  el.__sa[a]=src;el.__oa[a]=o;if(t){if(v!==o)el.setAttribute(a,o);TA.add(el)}else tq.add(k)}}
 function walk(r){if(S.lang==='English')return;
-  if(r.nodeType===3){tNode(r)}else{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())tNode(n);r.querySelectorAll('[placeholder],[aria-label]').forEach(tAttr);if(r.hasAttribute&&(r.hasAttribute('placeholder')||r.hasAttribute('aria-label')))tAttr(r)}
+  if(r.nodeType===3)tNode(r);else{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())tNode(n);const q='[placeholder],[aria-label],[alt]';r.querySelectorAll(q).forEach(tAttr);if(r.matches&&r.matches(q))tAttr(r)}
   if(tq.size)flushT()}
-async function xlate(arr,L){
-  const r=await fetch(NEW_API||PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:TXT_MODEL,temperature:0,messages:[{role:'system',content:`You translate short UI strings of a health app into ${L}. Return ONLY a JSON array of strings, same length and order as the input. Keep brand names, numbers and codes unchanged (Vitals, 112, 108, 14416, BMI, ORS, CPR, Tele-MANAS, WHO) and keep symbols like ✕ + − unchanged. Use simple, natural wording.`},{role:'user',content:JSON.stringify(arr)}]})});
-  const c=(await r.json()).choices[0].message.content,a=JSON.parse(c.match(/\[[\s\S]*\]/)[0]);if(!Array.isArray(a)||a.length!==arr.length)throw 0;return a}
-function flushT(){clearTimeout(tt);tt=setTimeout(async()=>{if(tbusy||!tq.size||Date.now()-tfail<30000||S.lang==='English')return;tbusy=1;const L=S.lang,b=[...tq].slice(0,100);
-  try{const o=await xlate(b,L);UI[L]=UI[L]||{};b.forEach((k,i)=>{if(typeof o[i]==='string'&&o[i])UI[L][k]=o[i];tq.delete(k)});try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}walk(document.body)}
-  catch(e){tfail=Date.now();b.forEach(k=>tq.delete(k))}tbusy=0;if(tq.size)flushT()},350)}
-new MutationObserver(ms=>{if(S.lang==='English')return;ms.forEach(m=>{if(m.type==='characterData')tNode(m.target);else if(m.type==='attributes')tAttr(m.target);else m.addedNodes.forEach(n=>(n.nodeType===3||n.nodeType===1)&&walk(n))});if(tq.size)flushT()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label']});
-function applyLang(){if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear()}else{tfail=0;walk(document.body)}}
-function setLang(v){S.lang=v;document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR()}
+async function xlate(arr,L){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model:TXT_MODEL,temperature:0,messages:[{role:'system',content:`Translate the UI strings of a health app into ${NATIVE[L]} (${L}). {n} stands for a number: keep every {n} exactly, where it fits the sentence. Keep these unchanged: Vitals, 112, 108, 14416, BMI, ORS, CPR, Tele-MANAS, WHO, and symbols like ✕ + − ● ○ 🌐. Use short, simple, everyday wording that a patient would understand. Return ONLY a JSON array of strings with the same length and order as the input.`},{role:'user',content:JSON.stringify(arr)}]})});
+  if(!r.ok)throw 0;const a=JSON.parse(piece(await r.json()).match(/\[[\s\S]*\]/)[0]);if(!Array.isArray(a)||a.length!==arr.length)throw 0;return a}finally{clearTimeout(tm)}}
+function prog(){const b=$('#tprog');if(S.lang==='English'){b.style.display='none';return}
+  if(tbusy){b.style.display='block';b.textContent='🌐 '+Math.min(99,Math.round(tdone/Math.max(1,ttotal)*100))+'%'}else if(tbad){b.style.display='block';b.textContent='🌐 ⟳'}else b.style.display='none'}
+async function runT(){if(tbusy||S.lang==='English')return;tbusy=1;tbad=0;const L=S.lang,c=UI[L]=UI[L]||{};
+  try{for(let g=0;g<4&&tq.size;g++){const todo=[...tq].filter(k=>!c[k]);tq.clear();if(!todo.length)break;
+    const bs=[];for(let i=0;i<todo.length;i+=25)bs.push(todo.slice(i,i+25));ttotal=todo.length;tdone=0;let ix=0,fail=0;prog();
+    await Promise.all([0,1,2,3].map(async()=>{while(ix<bs.length){const b=bs[ix++];if(S.lang!==L)return;let o=null;
+      for(let t=0;t<2&&!o;t++)try{o=await xlate(b,L)}catch(e){}
+      if(!o){fail++;continue}
+      b.forEach((k,i)=>{const t=o[i];if(typeof t==='string'&&t.trim()&&(t.match(/\{n\}/g)||[]).length===(k.match(/\{n\}/g)||[]).length)c[k]=t.trim()});
+      tdone+=b.length;prog();walk(document.body);try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}}}));
+    if(fail){tfail=Date.now();tbad=1;break}}
+  }finally{tbusy=0;document.title=tr(TITLE0);if(S.lang===L){draw();if($('#tr').classList.contains('on'))tourR()}prog()}}
+function flushT(){clearTimeout(tt);tt=setTimeout(()=>{if(!tbusy&&tq.size&&Date.now()-tfail>30000&&S.lang!=='English')runT()},150)}
+new MutationObserver(ms=>{if(S.lang==='English')return;ms.forEach(m=>{if(m.type==='characterData')tNode(m.target);else if(m.type==='attributes')tAttr(m.target);else m.addedNodes.forEach(n=>(n.nodeType===3||n.nodeType===1)&&walk(n))});if(tq.size)flushT()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const extraStrings=()=>[...Object.values(URGL),...TIPS,...TOPICS,...TOUR.English,...Object.keys(AREAS),...Object.values(AREAS).flat().map(x=>x.replace(/[!*]$/,'')),...Object.values(CARE),...UIP.map(x=>x[0]),WEL.English(''),
+ 'Since today','A few days','1–2 weeks','Longer','Mild, I can carry on','Moderate, it slows me down','Severe, it stops me','Back','Next','Start again','Doctor summary','Talk it through with Vitals','Call 112','Yes, save','No','OK','Try again',
+ 'Pick at least one symptom, or press Back.','Still working on it… the AI service is slow right now.','Your answers mention a possible emergency. Call 112 now.','Possible causes','What you can do now','See a doctor if','Thinking about your answers…',
+ 'I could not reach the AI service. You can try again, or use the quick check instead.','Use the quick check instead','Something else…',
+ 'These symptoms can be serious. Call 112 or go to the nearest emergency room now.','Book a doctor visit today if you can.','Arrange a doctor visit in the next few days, sooner if it gets worse.',
+ 'Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.','Log out? Chats and health notes saved on this device will be cleared.','Could not read that photo. Try a JPG or PNG.','Voice input needs Chrome or Safari over HTTPS.'];
+function applyLang(){
+  if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear();tq.clear();tbad=0;document.title=TITLE0;prog();return}
+  tfail=0;const c=UI[S.lang]||{};extraStrings().forEach(x=>{const k=tpl(x).k;if(elig(k)&&!c[k])tq.add(k)});walk(document.body);document.title=tr(TITLE0);if(tq.size)runT();prog()}
+function setLang(v){S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
+$('#vlang').innerHTML=$('#lang').innerHTML;$('#tprog').onclick=()=>{tfail=0;applyLang()};
 $('#lang2').innerHTML=$('#lang').innerHTML;$('#lang2').value=S.lang;$('#lang2').onchange=e=>setLang(e.target.value);
 
 /* extra() additions: chart, schedule, nearby chips, language */
@@ -666,7 +734,7 @@ const TOUR={English:["Welcome to Vitals! Ask any general health question in plai
 Hindi:["Vitals में आपका स्वागत है! सामान्य स्वास्थ्य का कोई भी सवाल सरल भाषा में पूछें। आपको निदान नहीं, स्पष्ट जानकारी मिलेगी।","Check में लक्षण जाँच, Track में पानी, कदम, दवाएँ, टीके और एलर्जी नोट, और Care में प्राथमिक उपचार व आपातकालीन नंबर हैं।","लाल Emergency बटन हमेशा दिखता है। पिछली चैट Ask के History में सहेजी जाती हैं।"],
 Spanish:["¡Bienvenido a Vitals! Haz cualquier pregunta general de salud en lenguaje sencillo. Recibes información clara, no diagnósticos.","Check hace una revisión rápida de síntomas. Track guarda agua, pasos, sueño, medicinas, vacunas y alergias. Care tiene primeros auxilios y números de emergencia.","El botón rojo de Emergencia siempre está a la vista. Tus chats se guardan en Historial dentro de Ask."],
 French:["Bienvenue dans Vitals ! Posez toute question générale de santé en langage simple. Vous recevez des informations claires, pas de diagnostic.","Check vérifie rapidement vos symptômes. Track suit eau, pas, sommeil, médicaments, vaccins et allergies. Care regroupe premiers secours et numéros d’urgence.","Le bouton rouge Urgence reste toujours visible. Vos discussions sont gardées dans Historique, dans Ask."]};
-let ts=0;
+let ts=0;const welcome=()=>WEL[S.lang]?WEL[S.lang](S.name):tr(WEL.English(''));
 function tour(){ts=0;$('#tr').classList.add('on');tourR()}
 function tourR(){const x=TOUR[S.lang]||TOUR.English;$('#trTxt').textContent=x[ts];$('#trN').textContent=ts===x.length-1?'Get started':'Next';$('#trD').textContent=x.map((_,i)=>i===ts?'●':'○').join(' ')}
 function tourEnd(){$('#tr').classList.remove('on');S.onboarded=true;save()}
@@ -675,7 +743,7 @@ $('#trN').onclick=()=>{if(ts>=(TOUR[S.lang]||TOUR.English).length-1)return tourE
 /* vaccines, allergies, tip */
 function extra(){
   extra2();
-  $('#vl').innerHTML=S.vacc.length?S.vacc.map(v=>`<div class="li"><span><span data-notr>${esc(v.n)}</span> <small class="mute">${v.d?'<span data-notr>'+new Date(v.d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</span>':'date not recorded'}</small></span><button class="ib" data-vdel="${v.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Log vaccines you have had and when.</p>';
+  $('#vl').innerHTML=S.vacc.length?S.vacc.map(v=>`<div class="li"><span><span data-notr>${esc(v.n)}</span> <small class="mute">${v.d?'<span data-notr>'+new Date(v.d+'T00:00').toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})+'</span>':'date not recorded'}</small></span><button class="ib" data-vdel="${v.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Log vaccines you have had and when.</p>';
   $('#alNow').innerHTML=S.profile?'Vitals will keep this in mind: <span data-notr>'+esc(S.profile)+'</span>':'Nothing saved yet. Notes here shape the answers you get.';
   $('#tipCard').style.display=S.tipDay===today()?'none':'flex';
 }
@@ -716,10 +784,10 @@ function needMic(cb){if(S.micOk)cb();else{pendM=cb;$('#micd').showModal()}}
 $('#micYes').onclick=()=>{S.micOk=true;save();$('#micd').close();pendM&&pendM()};$('#micNo').onclick=()=>$('#micd').close();
 const V={on:false,r:null,barged:false,st:'idle'},vS=t=>{$('#vst').textContent=t;vState(/Listening/.test(t)?'listen':/Thinking/.test(t)?'think':/Speaking/.test(t)?'speak':'idle')};
 function vState(s){V.st=s;const b=$('#vc');['idle','listen','think','speak'].forEach(x=>b.classList.toggle('s-'+x,x===s))}
-const mkUtt=txt=>{const u=new SpeechSynthesisUtterance(txt),L=LANGS[S.lang].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();u.lang=LANGS[S.lang];const v=vs.find(x=>x.voiceURI===S.voice&&x.lang.toLowerCase().startsWith(L))||vs.find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;return u};
+const mkUtt=txt=>{const u=new SpeechSynthesisUtterance(txt),L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();u.lang=LANGS[VL()];const v=vs.find(x=>x.voiceURI===S.voice&&x.lang.toLowerCase().startsWith(L))||vs.find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;return u};
 function speakAll(txt,done){const ps=txt.match(/[^.!?।\n]+[.!?।]*\s*/g)||[txt];ps.forEach((p,i)=>{const u=mkUtt(p);if(i===ps.length-1&&done)u.onend=done;speechSynthesis.speak(u)})}
-function fillVoices(){const sel=$('#vvoice');if(!sel||!('speechSynthesis' in window))return;const L=LANGS[S.lang].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(L));
-  sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (online)'}</option>`).join(''):`<option value="">Device default (no ${esc(S.lang)} voice installed)</option>`;
+function fillVoices(){const sel=$('#vvoice');if(!sel||!('speechSynthesis' in window))return;const L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(L));
+  sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (online)'}</option>`).join(''):`<option value="">Device default (no ${esc(VL())} voice installed)</option>`;
   if(vs.length)sel.value=vs.some(v=>v.voiceURI===S.voice)?S.voice:vs[0].voiceURI}
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
 /* barge-in: listen while Vitals speaks; sensitivity decides how easily we interrupt */
@@ -737,13 +805,13 @@ async function startBarge(){stopBarge();if(!navigator.mediaDevices||!navigator.m
 function stopBarge(){if(!bgS)return;clearInterval(bgS.iv);bgS.st.getTracks().forEach(t=>t.stop());try{bgS.ctx.close()}catch(e){}bgS=null}
 function vListen(){
   if(!V.on)return;if(!SR)return vS('Voice input needs Chrome or Safari over HTTPS.');
-  const r=new SR();V.r=r;r.lang=LANGS[S.lang];
+  const r=new SR();V.r=r;r.lang=LANGS[VL()];
   r.onstart=()=>{$('#vc').classList.add('on');vS('Listening…')};r.onend=()=>$('#vc').classList.remove('on');r.onerror=()=>vS('Tap to speak');
   r.onresult=async e=>{const t=e.results[0][0].transcript;$('#vtr').textContent=t;vS('Thinking…');const m=await send(t);if(!V.on||!m)return;
     const plain=m.text.replace(/\*\*/g,'');$('#v112').style.display=m.urg==='emergency'?'inline-flex':'none';$('#vsub').style.display='block';$('#vsub').textContent=plain;vS('Speaking…');V.barged=false;
     speechSynthesis.cancel();speakAll(plain,()=>{stopBarge();if(V.barged){V.barged=false;return}vS('Tap to speak');if(V.on&&$('#vcont').checked)vListen()});startBarge()};
   r.start()}
-$('#voiceBtn').onclick=()=>{V.on=true;$('#vo').classList.add('on');vS('Tap to speak');$('#vtr').textContent='';$('#vsub').style.display='none';fillVoices();$('#vbarge').value=S.vbarge||'low'};
+$('#voiceBtn').onclick=()=>{V.on=true;$('#vo').classList.add('on');vS('Tap to speak');$('#vtr').textContent='';$('#vsub').style.display='none';$('#vlang').value=S.vlang||S.lang;fillVoices();$('#vbarge').value=S.vbarge||'low'};$('#vlang').onchange=e=>{S.vlang=e.target.value;save();fillVoices()};
 $('#vc').onclick=()=>{V.barged=true;speechSynthesis.cancel();stopBarge();needMic(vListen)};
 $('#vx').onclick=()=>{V.on=false;V.barged=false;speechSynthesis.cancel();stopBarge();try{V.r&&V.r.abort()}catch(e){}$('#vo').classList.remove('on');vState('idle')};
 $('#vvoice').onchange=e=>{S.voice=e.target.value;save()};
@@ -770,17 +838,17 @@ $('#aGo').onclick=async()=>{
   }catch(err){msgA(AE[err.code]||`Something went wrong (${err.code||err.message}). You can continue as guest.`,'err')}
   finally{b.disabled=false;b.textContent=aMode==='signup'?'Sign up':'Log in'}};
 $('#aRe').onclick=async()=>{if(!pendU)return;try{const l=await lib();await l.sendEmailVerification(pendU);msgA('Verification email resent. Check your inbox.','ok')}catch(e){msgA(AE[e.code]||'Could not resend. Try again later.','err')}};
-$('#out').onclick=async()=>{if(!confirm('Log out? Chats and health notes saved on this device will be cleared.'))return;window.__out=1;try{const l=await lib();await l.signOut(l.auth)}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem(UIK);location.reload()};
+$('#out').onclick=async()=>{if(!confirm(tr('Log out? Chats and health notes saved on this device will be cleared.')))return;window.__out=1;try{const l=await lib();await l.signOut(l.auth)}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem(UIK);location.reload()};
 if(S.guest)startApp();
 else lib().then(l=>{let d=0;l.onAuthStateChanged(l.auth,u=>{if(d)return;d=1;if(u&&u.emailVerified){S.name=u.displayName||S.name;save();startApp()}else $('#auth').classList.remove('wait')})}).catch(()=>$('#auth').classList.remove('wait'));
 
 function nextVisitor(){
- if(!confirm('Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.'))return;
+ if(!confirm(tr('Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.')))return;
  try{speechSynthesis.cancel()}catch(e){}
  if(V.on)$('#vx').click();
  const k={fbs:S.fbs,theme:S.theme,guest:S.guest,micOk:S.micOk,voice:S.voice,vbarge:S.vbarge,visitors:(S.visitors||0)+1};
  S=Object.assign(DEF(),k);
- busy=false;busyConv=null;live='';img=null;thumb=null;rmode=false;repP=false;W={s:0,a:'',sym:[],dur:'',sev:''};
+ busy=false;busyConv=null;live='';img=null;thumb=null;rmode=false;repP=false;K=null;W={s:0,a:'',sym:[],dur:'',sev:''};
  $$('input:not([type=file]):not([type=checkbox]),textarea').forEach(x=>{if(!x.closest('#auth'))x.value=''});
  ['#sres','#bmiOut','#nres','#vtr'].forEach(s=>{$(s).innerHTML=''});
  $('#vsub').style.display='none';$('#v112').style.display='none';$('#prev').style.display='none';$('#q').style.height='auto';$('#hist').classList.remove('on');
