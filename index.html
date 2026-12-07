@@ -24,6 +24,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes draw{to{stroke-dashoffset:0}}
 .nb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;background:none;border-radius:14px;font-size:12px;font-weight:500;opacity:.7}
 .nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}#tprog{position:fixed;right:14px;bottom:14px;max-width:calc(100vw - 28px);z-index:60;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:none;cursor:pointer}
+#stopSpk{position:fixed;right:14px;bottom:64px;z-index:61;display:none;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.acts button.on{color:var(--coral)}
+#tprog.busy{animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{opacity:.72}}
 .rail .sp{flex:1}
 main{width:100%;max-width:940px;margin:0 auto;padding:26px 22px 40px}
 .v{display:none}.v.on{display:block}
@@ -91,8 +94,8 @@ dialog::backdrop{background:rgba(3,15,18,.6)}
 @media(max-width:760px){
  #app{grid-template-columns:1fr}
  .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:15}
- .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}
-#tprog.busy{animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{opacity:.72}}.nb{padding:7px 0}
+ .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}#stopSpk{bottom:126px}
+.nb{padding:7px 0}
  main{padding:20px 16px 96px}#v-ask.on{height:calc(100dvh - 130px)}
  .hero{grid-template-columns:1fr;justify-items:center}.g2,.g3{grid-template-columns:1fr}
  .top{padding-right:130px}.top p{display:none}
@@ -156,7 +159,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <symbol id="pin" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></symbol>
 <symbol id="spk" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></symbol>
-<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol> <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
 </defs></svg>
@@ -301,7 +304,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <dialog id="sosd"><h2 style="margin-bottom:10px">Is this an emergency?</h2><p class="mute">If someone isn't breathing, has chest pain, severe bleeding, stroke signs or is in danger, call now.</p>
   <div class="grid" style="margin-top:14px"><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a><a class="btn ghost" style="text-decoration:none" href="tel:108">Call ambulance 108</a><button class="btn ghost" onclick="sosd.close();go('care')">First aid guides</button><button class="btn ghost" onclick="sosd.close()">Close</button></div></dialog>
 
-<div id="sumP"></div><button id="tprog" data-notr aria-label="Retry translation"></button>
+<div id="sumP"></div><button id="stopSpk" aria-label="Stop speaking">⏹ Stop speaking</button><button id="tprog" data-notr aria-label="Retry translation"></button>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,updateProfile,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -332,7 +335,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 
 /* ---------- navigation ---------- */
-function go(v){$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='ask')$('#thread').scrollTop=1e9;if(v==='more')more();scrollTo(0,0)}
+function go(v){stopSpeak();$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='ask')$('#thread').scrollTop=1e9;if(v==='more')more();scrollTo(0,0)}
 $$('.nb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#sos').onclick=()=>$('#sosd').showModal();
 const setTheme=t=>{document.documentElement.dataset.theme=t;S.theme=t;save()};
@@ -453,7 +456,7 @@ const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>
 function draw(){
   const th=$('#thread');
   th.innerHTML=CH().length?CH().map((m,i)=>m.role==='user'?`<div class="m u">${m.thumb?`<img class="mt" data-big="${i}" src="${m.thumb}" alt="Attached photo">`:(m.photo?'📷 ':'')}<span data-notr>${esc(m.text)}</span></div>`:
-   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" aria-label="Listen">${ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
+   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" class="${spkI===i?'on':''}" aria-label="${spkI===i?'Stop listening':'Listen'}">${spkI===i?ic('stop'):ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
    :`<div class="m a"><p data-notr>${esc(welcome())}</p></div>`;
   if(busy&&busyConv===S.cur)th.insertAdjacentHTML('beforeend',live?`<div class="m a"><div data-notr>${md(live)}</div></div>`:'<div class="m a typing"><i></i><i></i><i></i></div>'+(slow?'<div class="mute" style="font-size:13px;padding:0 8px">Still working on it… the AI service is slow right now.</div>':''));
   const last=CH()[CH().length-1];
@@ -462,7 +465,7 @@ function draw(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const[a,i]=b.dataset.act.split(':'),m=CH()[i];
   if(a==='copy')navigator.clipboard?.writeText(m.text);
-  if(a==='spk'){speechSynthesis.cancel();speakAll(m.text.replace(/\*\*/g,''))}
+  if(a==='spk'){const k=+i;if(spkI===k){stopSpeak();return}speechSynthesis.cancel();spkI=k;draw();spkUI();speakAll(m.text.replace(/\*\*/g,''),()=>{if(spkI===k){spkI=-1;draw();spkUI()}})}
   if(a==='pin'){m.pin=!m.pin;save();draw()}});
 async function send(text){
   text=(text||'').trim();if((!text&&!img)||busy)return;
@@ -724,7 +727,7 @@ const extraStrings=()=>[...Object.values(URGL),...TIPS,...TOPICS,...TOUR.English
 function applyLang(){
   if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear();tq.clear();tbad=0;document.title=TITLE0;prog();return}
   tfail=0;const c=UI[S.lang]||{};extraStrings().forEach(x=>{const k=tpl(x).k;if(elig(k)&&!c[k])tq.add(k)});walk(document.body);document.title=tr(TITLE0);if(tq.size)runT();prog()}
-function setLang(v){S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
+function setLang(v){stopSpeak();S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
 $('#vlang').innerHTML=$('#lang').innerHTML;$('#tprog').onclick=()=>{tfail=0;applyLang()};
 $('#lang2').innerHTML=$('#lang').innerHTML;$('#lang2').value=S.lang;$('#lang2').onchange=e=>setLang(e.target.value);
 
@@ -798,6 +801,13 @@ const V={on:false,r:null,barged:false,st:'idle'},vS=t=>{$('#vst').textContent=t;
 function vState(s){V.st=s;const b=$('#vc');['idle','listen','think','speak'].forEach(x=>b.classList.toggle('s-'+x,x===s))}
 const mkUtt=txt=>{const u=new SpeechSynthesisUtterance(txt),L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();u.lang=LANGS[VL()];const v=vs.find(x=>x.voiceURI===S.voice&&x.lang.toLowerCase().startsWith(L))||vs.find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;return u};
 function speakAll(txt,done){const ps=txt.match(/[^.!?।\n]+[.!?।]*\s*/g)||[txt];ps.forEach((p,i)=>{const u=mkUtt(p);if(i===ps.length-1&&done)u.onend=done;speechSynthesis.speak(u)})}
+var spkI=-1;
+function spkUI(){const b=$('#stopSpk');if(b)b.style.display=spkI>=0?'block':'none'}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(spkI>=0){spkI=-1;draw()}spkUI()}
+$('#stopSpk').onclick=stopSpeak;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&spkI>=0)stopSpeak()});
+addEventListener('pagehide',()=>{try{speechSynthesis.cancel()}catch(e){}});
+$('#voiceBtn').addEventListener('click',()=>{if(spkI>=0)stopSpeak()});
 function fillVoices(){const sel=$('#vvoice');if(!sel||!('speechSynthesis' in window))return;const L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(L));
   sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (online)'}</option>`).join(''):`<option value="">Device default (no ${esc(VL())} voice installed)</option>`;
   if(vs.length)sel.value=vs.some(v=>v.voiceURI===S.voice)?S.voice:vs[0].voiceURI}
@@ -856,7 +866,7 @@ else lib().then(l=>{let d=0;l.onAuthStateChanged(l.auth,u=>{if(d)return;d=1;if(u
 
 function nextVisitor(){
  if(!confirm(tr('Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.')))return;
- try{speechSynthesis.cancel()}catch(e){}
+ stopSpeak();
  if(V.on)$('#vx').click();
  const k={fbs:S.fbs,theme:S.theme,guest:S.guest,micOk:S.micOk,voice:S.voice,vbarge:S.vbarge,visitors:(S.visitors||0)+1};
  S=Object.assign(DEF(),k);
