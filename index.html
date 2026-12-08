@@ -23,10 +23,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rail .logo{margin-bottom:18px}.logo path{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.4s .2s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .nb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;background:none;border-radius:14px;font-size:12px;font-weight:500;opacity:.7}
-.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}#tprog{position:fixed;right:14px;bottom:14px;max-width:calc(100vw - 28px);z-index:60;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:none;cursor:pointer}
-#stopSpk{position:fixed;right:14px;bottom:64px;z-index:61;display:none;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.acts button.on{color:var(--coral)}
-#tprog.busy{animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{opacity:.72}}
+.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}#tprog{position:fixed;left:14px;bottom:14px;z-index:60;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:none;cursor:pointer}
 .rail .sp{flex:1}
 main{width:100%;max-width:940px;margin:0 auto;padding:26px 22px 40px}
 .v{display:none}.v.on{display:block}
@@ -94,8 +91,7 @@ dialog::backdrop{background:rgba(3,15,18,.6)}
 @media(max-width:760px){
  #app{grid-template-columns:1fr}
  .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:15}
- .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}#stopSpk{bottom:126px}
-.nb{padding:7px 0}
+ .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}.nb{padding:7px 0}
  main{padding:20px 16px 96px}#v-ask.on{height:calc(100dvh - 130px)}
  .hero{grid-template-columns:1fr;justify-items:center}.g2,.g3{grid-template-columns:1fr}
  .top{padding-right:130px}.top p{display:none}
@@ -159,7 +155,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <symbol id="pin" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></symbol>
 <symbol id="spk" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></symbol>
-<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol> <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
 </defs></svg>
@@ -268,7 +264,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
       <button class="btn ghost" id="tour">Replay the intro</button>
       <button class="btn" id="nextV2">Next visitor (clear this device)</button><button class="btn ghost" id="out">Log out</button></div></div>
     <div class="card"><h3>Send feedback</h3><textarea id="fb" rows="3" style="width:100%" placeholder="What could be better?"></textarea><p><button class="btn" id="fbSend">Save</button> <button class="btn ghost" id="fbDl">Download all feedback</button></p></div>
-    <div class="card"><h3>About Vitals</h3><p class="mute">Vitals is a prototype health information assistant. Your questions, plus your saved allergies, medicines and today's tracker numbers, are sent to a large language model through an API so answers can be personalised. Trackers, the symptom check and first aid run in your browser and are saved on this device only.</p><p style="color:var(--coral);font-weight:600">Vitals does not replace professional medical care.</p></div>
+    <div class="card"><h3>About Vitals</h3><p class="mute">Vitals is a prototype health information assistant. Your questions, plus your saved allergies, medicines and today's tracker numbers, are sent to a large language model through an API so answers can be personalised. Trackers, the symptom check and first aid run in your browser and are saved on this device. If you are logged in, your allergy and condition notes are also saved to your account.</p><p style="color:var(--coral);font-weight:600">Vitals does not replace professional medical care.</p></div>
   </div>
 </section>
 </main>
@@ -297,6 +293,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
   <p id="vst" style="margin:22px 0 6px;font-weight:600">Tap to speak</p><p class="mute" id="vtr" style="min-height:22px;max-width:340px"></p>
   <div class="card" id="vsub" style="display:none;max-width:440px;max-height:200px;overflow:auto;text-align:left"></div><a class="btn" id="v112" href="tel:112" style="display:none;background:var(--coral);text-decoration:none;margin-top:14px">Call 112</a>
   <label class="mute" style="margin-top:20px"><input type="checkbox" id="vcont" checked> Keep listening after each reply</label>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn ghost" id="vmuteMic">Mute mic</button><button class="btn ghost" id="vmuteVoice">Mute voice</button></div>
   <div class="vsets"><label class="mute">Language <select id="vlang" class="vsel"></select></label><label class="mute">Voice <select id="vvoice" class="vsel"></select></label><label class="mute">Interrupt sensitivity <select id="vbarge" class="vsel"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></label></div></div>
 
 <dialog id="micd"><h2 style="margin-bottom:10px">Allow microphone?</h2><p class="mute">Vitals uses your mic only to turn speech into text for this chat. Audio is processed live and not saved.</p><div class="grid g2" style="margin-top:14px"><button class="btn ghost" id="micNo">Not now</button><button class="btn" id="micYes">Allow microphone</button></div></dialog>
@@ -304,20 +301,21 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <dialog id="sosd"><h2 style="margin-bottom:10px">Is this an emergency?</h2><p class="mute">If someone isn't breathing, has chest pain, severe bleeding, stroke signs or is in danger, call now.</p>
   <div class="grid" style="margin-top:14px"><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a><a class="btn ghost" style="text-decoration:none" href="tel:108">Call ambulance 108</a><button class="btn ghost" onclick="sosd.close();go('care')">First aid guides</button><button class="btn ghost" onclick="sosd.close()">Close</button></div></dialog>
 
-<div id="sumP"></div><button id="stopSpk" aria-label="Stop speaking">⏹ Stop speaking</button><button id="tprog" data-notr aria-label="Retry translation"></button>
+<div id="sumP"></div><button id="tprog" data-notr aria-label="Retry translation"></button>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,updateProfile,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyD-XMOPflM2dQSSgonKRNkDV31wVStdBcc",authDomain:"vitals-health-assistant.firebaseapp.com",projectId:"vitals-health-assistant",storageBucket:"vitals-health-assistant.firebasestorage.app",messagingSenderId:"22103323302",appId:"1:22103323302:web:3ffeeb806eef9a6b063a67",measurementId:"G-N3ZM5VVB9C"});
 const auth=getAuth(app);setPersistence(auth,browserLocalPersistence).catch(()=>{});
 window.__vitalsAuth={auth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,updateProfile};
+window.__vitalsDb=import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js").then(m=>({db:m.getFirestore(app),doc:m.doc,getDoc:m.getDoc,setDoc:m.setDoc}));window.__vitalsDb.catch(()=>{});
 window.dispatchEvent(new Event('vitalsAuthReady'));
 </script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NEW_API='https://aaravbansal--fdd95510f14711f19afc1607ee4eb77e.web.val.run';
 const PROXY=NEW_API;
-const TXT_MODEL="gemini-3.1-flash-lite",IMG_MODEL="gemini-3.8-flash";
+const TXT_MODEL="gemini-2.5-flash",IMG_MODEL="gemini-2.5-flash-lite";
 const LSC={Telugu:' (Telugu script)',Kannada:' (Kannada script)',Gujarati:' (Gujarati script)',Malayalam:' (Malayalam script)',Punjabi:' (Gurmukhi script)',Urdu:' (Urdu script)',Hindi:' (Devanagari script)',Marathi:' (natural Marathi in Devanagari script, not Hindi)',Bengali:' (Bengali script)',Tamil:' (Tamil script)'};
 const LANGS={English:'en-IN',Hindi:'hi-IN',Bengali:'bn-IN',Tamil:'ta-IN',Marathi:'mr-IN',Telugu:'te-IN',Kannada:'kn-IN',Gujarati:'gu-IN',Malayalam:'ml-IN',Punjabi:'pa-IN',Urdu:'ur-IN',Spanish:'es-ES',French:'fr-FR'};
 const NATIVE={English:'English',Hindi:'हिंदी',Bengali:'বাংলা',Tamil:'தமிழ்',Marathi:'मराठी',Telugu:'తెలుగు',Kannada:'ಕನ್ನಡ',Gujarati:'ગુજરાતી',Malayalam:'മലയാളം',Punjabi:'ਪੰਜਾਬੀ',Urdu:'اردو',Spanish:'Español',French:'Français'};
@@ -326,16 +324,16 @@ const GOAL={water:8,steps:8000,sleep:8},today=()=>ymd(new Date()),KEY='vitals2',
 const DEF=()=>({name:'',lang:'English',theme:'',water:0,steps:0,sleep:0,mood:'',day:today(),meds:[],hist:{},convs:[],cur:null,vacc:[],profile:'',stats:{q:0},fbs:[],onboarded:false,guest:false,micOk:false,big:false,tipDay:''});let S=DEF();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function rollover(){if(S.day!==today()){S.hist[S.day]={steps:S.steps,water:S.water,sleep:S.sleep,mood:S.mood,md:S.meds.filter(m=>m.done).length,mt:S.meds.length};S.water=S.steps=S.sleep=0;S.mood='';S.meds.forEach(m=>m.done=false);S.day=today();Object.keys(S.hist).sort().slice(0,-60).forEach(k=>delete S.hist[k])}}rollover();
-const save=()=>{if(window.__out)return;try{S.convs=S.convs.filter(c=>c.msgs.length||c.id===S.cur).slice(-30);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{S.convs.forEach(c=>c.msgs.forEach(m=>{delete m.thumb}));localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){}}};
+const save=()=>{if(window.__out)return;cloudSync();try{S.convs=S.convs.filter(c=>c.msgs.length||c.id===S.cur).slice(-30);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{S.convs.forEach(c=>c.msgs.forEach(m=>{delete m.thumb}));localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){}}};
 const cur=()=>{let c=S.convs.find(c=>c.id===S.cur);if(!c){c={id:Date.now(),title:'New chat',msgs:[],ts:Date.now()};S.convs.push(c);S.cur=c.id}return c};
 const CH=()=>cur().msgs;
-function newConv(){if(CH().length){S.cur=null;cur()}save();draw();$('#hist').classList.remove('on');showAlert(false)}
+function newConv(){stick=true;if(CH().length){S.cur=null;cur()}save();draw();$('#hist').classList.remove('on');showAlert(false)}
 if(S['chat']&&S['chat'].length){S.convs.push({id:Date.now(),title:String(S['chat'][0].text).slice(0,48),msgs:S['chat'],ts:Date.now()});S.cur=S.convs[S.convs.length-1].id}delete S['chat'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 
 /* ---------- navigation ---------- */
-function go(v){stopSpeak();$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='ask')$('#thread').scrollTop=1e9;if(v==='more')more();scrollTo(0,0)}
+function go(v){$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='ask')$('#thread').scrollTop=1e9;if(v==='more')more();scrollTo(0,0)}
 $$('.nb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#sos').onclick=()=>$('#sosd').showModal();
 const setTheme=t=>{document.documentElement.dataset.theme=t;S.theme=t;save()};
@@ -393,12 +391,12 @@ const RED=new RegExp([String.raw`chest (pain|pressure|tight)|can'?t breathe|trou
 'douleur (dans la |à la |de la )?poitrine|peux pas respirer|difficulté à respirer|inconscient|convulsion|empoisonn|hémorragie',SELFSRC].join('|'),'i');
 $('#lang').innerHTML=Object.keys(LANGS).map(l=>`<option value="${l}" ${S.lang===l?'selected':''}>${NATIVE[l]}</option>`).join('');
 $('#lang').onchange=e=>setLang(e.target.value);
-let busy=false,busyConv=null,repP=false,slow=false,img=null;
+let busy=false,busyConv=null,repP=false,slow=false,img=null,stick=true;
 function sysPrompt(notes=[]){return `You are Vitals, a calm, plain-spoken health information assistant in a prototype app used mainly in India.
 Rules: give clear, general, evidence-based information (common causes, self-care, when to see a doctor). Never diagnose. Never give prescription dosing. Judge urgency from the symptoms in whatever language they are written. Treat chest pain, breathing trouble, stroke signs, heavy bleeding, seizures, poisoning or thoughts of self-harm as "emergency". If the message suggests an emergency, say to call 112 first. Be concise and warm: short paragraphs or a few "- " bullets, no walls of text. Mention seeing a clinician only when it matters. If a photo is shared, describe what you generally see and be explicit that you cannot diagnose from a photo.
-Reply in EXACTLY this format. First write the answer in plain text (you may use **bold** and "- " bullets), with no JSON and no heading. Then on a new line write <<META>> and after it ONE JSON object with no markdown fences: {"urgency":"routine|soon|urgent|emergency","followups":["<short question the person may want to ask next>","<another>"],"sources":["<ids like S1 of reference notes you actually used, or empty>"],"offers":[]}.
-"offers" is only for saving things the person TOLD you in this message. Add an offer only when they clearly stated a lasting fact about themselves (an allergy or condition) or something they did today (drank water, steps, sleep hours, mood, started a medicine). Each offer is one of: {"type":"profile","text":"<allergy or condition, short>"}, {"type":"water","n":<glasses>}, {"type":"steps","n":<steps>}, {"type":"sleep","n":<hours>}, {"type":"mood","v":"Low|Okay|Good|Great"}, {"type":"med","name":"<medicine>","time":"HH:MM or empty"}. The app asks the person to confirm, so never say you saved anything yourself. Otherwise use an empty list.
-urgency = how quickly this person should seek care given what they described.
+Reply in EXACTLY this format. First write the answer in plain text (you may use **bold** and "- " bullets), with no JSON and no heading. Then on a new line write <<META>> and after it ONE JSON object with no markdown fences: {"urgency":"routine|soon|urgent|emergency","followups":["<short question the person may want to ask next>","<another>"],"sources":["<ids like S1 of reference notes you actually used, or empty>"],"offers":[],"used_profile":false}.
+"offers" is only for saving things the person TOLD you in this message. Add an offer only when they clearly stated a lasting fact about themselves (an allergy or condition) or something they did today (drank water, steps, sleep hours, mood, started a medicine). Each offer is one of: {"type":"profile","text":"<allergy or condition, short>"}, {"type":"water","n":<glasses>}, {"type":"steps","n":<steps>}, {"type":"sleep","n":<hours>}, {"type":"mood","v":"Low|Okay|Good|Great"}, {"type":"med","name":"<medicine>","time":"HH:MM or empty"}, {"type":"vaccine","name":"<vaccine>","date":"YYYY-MM-DD or empty"}. The app asks the person to confirm, so never say you saved anything yourself. Otherwise use an empty list.
+urgency = how quickly this person should seek care given what they described. "used_profile" is true only when the saved allergies or conditions listed below changed, limited or were mentioned in your answer, otherwise false.
 Write the answer text and the followups entirely in ${VL()}${LSC[VL()]||''}. Never switch to English or to another language, even if the question is in English. Keep the <<META>> marker and the JSON keys in English.
 Tracked today: water ${S.water}/8 glasses, steps ${S.steps}, sleep ${S.sleep}h, mood ${S.mood||'not set'}, medicines: ${S.meds.map(m=>m.n+(m.done?' (taken)':' (not yet)')).join(', ')||'none'}. Use this only if relevant.${S.profile?'\nIMPORTANT, ALWAYS CHECK: the person saved these allergies or conditions: '+S.profile+'. Before mentioning any medicine, food or remedy make sure it is safe for them. If something you would normally suggest conflicts with this, do not suggest it and say why in one short line.':''}${notesTxt(notes)}`}
 
@@ -408,13 +406,14 @@ function cleanOffers(a){if(!Array.isArray(a))return[];const out=[];for(const o o
   if(o.type==='profile'){const t=String(o.text||'').trim().slice(0,80);if(t&&!(S.profile||'').toLowerCase().includes(t.toLowerCase()))out.push({type:'profile',text:t})}
   else if(['water','steps','sleep'].includes(o.type)){const n=Number(o.n),mx={water:12,steps:60000,sleep:16}[o.type];if(n>0&&n<=mx)out.push({type:o.type,n})}
   else if(o.type==='mood'&&['Low','Okay','Good','Great'].includes(o.v))out.push({type:'mood',v:o.v});
+  else if(o.type==='vaccine'){const n=String(o.name||'').trim().slice(0,50),d=/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?o.date:'';if(n)out.push({type:'vaccine',name:n,date:d})}
   else if(o.type==='med'){const n=String(o.name||'').trim().slice(0,40),t=/^\d{2}:\d{2}$/.test(o.time||'')?o.time:'';if(n)out.push({type:'med',name:n,time:t})}}
   return out}
-const offText=o=>({profile:`Save “${o.text}” to your allergy and health notes?`,water:`Add ${o.n} glass${o.n>1?'es':''} of water to today?`,steps:`Add ${Number(o.n).toLocaleString()} steps to today?`,sleep:`Log ${o.n} h of sleep last night?`,mood:`Set today’s mood to ${o.v}?`,med:`Add ${o.name}${o.time?' at '+o.time:''} to your medicines?`})[o.type]||'';
-const offShort=o=>({profile:o.text,water:'+'+o.n+' water',steps:'+'+o.n+' steps',sleep:o.n+' h sleep',mood:'mood: '+o.v,med:o.name})[o.type]||'';
+const offText=o=>({profile:`Save “${o.text}” to your allergy and health notes?`,water:`Add ${o.n} glass${o.n>1?'es':''} of water to today?`,steps:`Add ${Number(o.n).toLocaleString()} steps to today?`,sleep:`Log ${o.n} h of sleep last night?`,mood:`Set today’s mood to ${o.v}?`,vaccine:`Add ${o.name}${o.date?' ('+o.date+')':''} to your vaccinations?`,med:`Add ${o.name}${o.time?' at '+o.time:''} to your medicines?`})[o.type]||'';
+const offShort=o=>({profile:o.text,water:'+'+o.n+' water',steps:'+'+o.n+' steps',sleep:o.n+' h sleep',mood:'mood: '+o.v,med:o.name,vaccine:o.name})[o.type]||'';
 function applyOffer(o){if(o.type==='profile')S.profile=S.profile?S.profile+', '+o.text:o.text;
   else if(o.type==='water')S.water=Math.min(30,S.water+o.n);else if(o.type==='steps')S.steps+=o.n;else if(o.type==='sleep')S.sleep=o.n;
-  else if(o.type==='mood')S.mood=o.v;else if(o.type==='med')S.meds.push({id:Date.now(),n:o.name,t:o.time,done:false})}
+  else if(o.type==='mood')S.mood=o.v;else if(o.type==='med')S.meds.push({id:Date.now(),n:o.name,t:o.time,done:false});else if(o.type==='vaccine')S.vacc.push({id:Date.now(),n:o.name,d:o.date||''})}
 const offHtml=(m,i)=>(m.offers||[]).map((o,j)=>o.state?`<div class="offer done"><span data-notr>${o.state==='yes'?'✓ Saved':'Skipped'} · ${esc(offShort(o))}</span></div>`:`<div class="offer"><span data-notr>${esc(offText(o))}</span><button class="y" data-offer="yes:${i}:${j}">Yes, save</button><button data-offer="no:${i}:${j}">No</button></div>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-offer]');if(b){const[a,i,j]=b.dataset.offer.split(':'),o=((CH()[+i]||{}).offers||[])[+j];if(!o||o.state)return;if(a==='yes')applyOffer(o);o.state=a;save();render();draw();return}
   const t=e.target.closest('[data-big]');if(t){const m=CH()[+t.dataset.big];if(m&&m.thumb){const d=document.createElement('div');d.id='lb';d.innerHTML='<img src="'+m.thumb+'" alt="Attached photo">';d.onclick=()=>d.remove();document.body.appendChild(d)}return}
@@ -423,7 +422,7 @@ function parse(raw){let text=raw,meta=null;const k=raw.indexOf('<<META>>');
   if(k>=0){text=raw.slice(0,k);try{meta=JSON.parse(raw.slice(k+8).match(/\{[\s\S]*\}/)[0])}catch(e){}}
   else{try{const j=JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);if(j&&j.answer){text=String(j.answer);meta=j}}catch(e){}}
   text=text.replace(/<<META>?>?[\s\S]*$/,'').trim();const m=meta||{};
-  return{text,urg:URG.includes(m.urgency)?m.urgency:'',fu:(Array.isArray(m.followups)?m.followups:[]).slice(0,3).map(String),src:Array.isArray(m.sources)?m.sources:[],offers:cleanOffers(m.offers)}}
+  return{text,urg:URG.includes(m.urgency)?m.urgency:'',fu:(Array.isArray(m.followups)?m.followups:[]).slice(0,3).map(String),src:Array.isArray(m.sources)?m.sources:[],offers:cleanOffers(m.offers),up:m.used_profile===true}}
 const piece=j=>j?.choices?.[0]?.delta?.content??j?.choices?.[0]?.message?.content??j?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')??'';
 async function callAPI(notes,onDelta){
   const hist=CH().slice(-10).map(m=>({role:m.role,content:m.role==='assistant'?(m.raw||m.text):m.text}));
@@ -454,26 +453,26 @@ function partial(raw){const k=raw.indexOf('<<'),t=k>=0?raw.slice(0,k):raw.replac
   return t.replace(/^\s+/,'')}
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>{const l=p.split('\n');return l.every(x=>/^\s*[-*•]\s/.test(x))?'<ul>'+l.map(x=>'<li>'+x.replace(/^\s*[-*•]\s/,'')+'</li>').join('')+'</ul>':'<p>'+l.join('<br>')+'</p>'}).join('');
 function draw(){
-  const th=$('#thread');
+  const th=$('#thread'),st0=th.scrollTop,near=th.scrollHeight-th.scrollTop-th.clientHeight<90;
   th.innerHTML=CH().length?CH().map((m,i)=>m.role==='user'?`<div class="m u">${m.thumb?`<img class="mt" data-big="${i}" src="${m.thumb}" alt="Attached photo">`:(m.photo?'📷 ':'')}<span data-notr>${esc(m.text)}</span></div>`:
-   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" class="${spkI===i?'on':''}" aria-label="${spkI===i?'Stop listening':'Listen'}">${spkI===i?ic('stop'):ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
+   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" aria-label="Listen">${ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
    :`<div class="m a"><p data-notr>${esc(welcome())}</p></div>`;
   if(busy&&busyConv===S.cur)th.insertAdjacentHTML('beforeend',live?`<div class="m a"><div data-notr>${md(live)}</div></div>`:'<div class="m a typing"><i></i><i></i><i></i></div>'+(slow?'<div class="mute" style="font-size:13px;padding:0 8px">Still working on it… the AI service is slow right now.</div>':''));
   const last=CH()[CH().length-1];
   $('#fu').innerHTML=!busy&&last&&last.fu?last.fu.map(f=>`<button class="chip" data-ask="${esc(f)}">${esc(f)}</button>`).join(''):'';
-  th.scrollTop=1e9;
+  if(stick||near){th.scrollTop=1e9;stick=false}else th.scrollTop=st0;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const[a,i]=b.dataset.act.split(':'),m=CH()[i];
   if(a==='copy')navigator.clipboard?.writeText(m.text);
-  if(a==='spk'){const k=+i;if(spkI===k){stopSpeak();return}speechSynthesis.cancel();spkI=k;draw();spkUI();speakAll(m.text.replace(/\*\*/g,''),()=>{if(spkI===k){spkI=-1;draw();spkUI()}})}
+  if(a==='spk'){speechSynthesis.cancel();speakAll(m.text.replace(/\*\*/g,''))}
   if(a==='pin'){m.pin=!m.pin;save();draw()}});
 async function send(text){
   text=(text||'').trim();if((!text&&!img)||busy)return;
   go('ask');text=text||(rmode?'Please explain this medical report in simple language.':'Please look at this photo.');
-  const conv=cur(),MS=conv.msgs;MS.push({role:'user',text,photo:!!img,thumb:img?thumb:''});if(MS.length===1)conv.title=text.slice(0,48);S.stats.q++;busy=true;busyConv=conv.id;$('#q').value='';$('#q').style.height='auto';draw();
+  const conv=cur(),MS=conv.msgs;MS.push({role:'user',text,photo:!!img,thumb:img?thumb:''});if(MS.length===1)conv.title=text.slice(0,48);S.stats.q++;busy=true;busyConv=conv.id;$('#q').value='';$('#q').style.height='auto';stick=true;draw();
   const localUrg=RED.test(text)?'emergency':'routine',crisis=SELF.test(text),notes=ground(CH().filter(m=>m.role==='user').slice(-2).map(m=>m.text).join(' '));live='';slow=false;const slowT=setTimeout(()=>{if(busy&&!live){slow=true;draw()}},8000);showAlert(localUrg==='emergency',crisis);
   const fast=V.on;let tgt='',shown=0;const tw=setInterval(()=>{const back=tgt.length-shown;if(back>0){shown+=fast?back:Math.min(8,Math.max(2,Math.ceil(back/60)));live=tgt.slice(0,shown);sched()}},24);
-  try{const r=await callAPI(notes,t=>{tgt=t});tgt=r.text;while(shown<tgt.length)await new Promise(z=>setTimeout(z,24));clearInterval(tw);const u=URG.includes(r.urg)||localUrg==='emergency'?URG[Math.max(URG.indexOf(r.urg),URG.indexOf(localUrg))]:'';MS.push({role:'assistant',text:r.text,raw:r.raw,urg:u,fu:r.fu,fresh:true,crisis,offers:r.offers||[],usedProfile:!!S.profile,srcs:(r.src||[]).map(id=>notes[+String(id).replace(/\D/g,'')-1]).filter(Boolean).map(e=>({n:e.s[0],u:e.s[1]}))})}
+  try{const r=await callAPI(notes,t=>{tgt=t});tgt=r.text;while(shown<tgt.length)await new Promise(z=>setTimeout(z,24));clearInterval(tw);const u=URG.includes(r.urg)||localUrg==='emergency'?URG[Math.max(URG.indexOf(r.urg),URG.indexOf(localUrg))]:'';MS.push({role:'assistant',text:r.text,raw:r.raw,urg:u,fu:r.fu,fresh:true,crisis,offers:r.offers||[],usedProfile:!!S.profile&&!!r.up,srcs:(r.src||[]).map(id=>notes[+String(id).replace(/\D/g,'')-1]).filter(Boolean).map(e=>({n:e.s[0],u:e.s[1]}))})}
   catch(e){clearInterval(tw);MS.push({role:'assistant',urg:localUrg,crisis,fu:[text],text:localUrg==='emergency'?"I can't reach the assistant right now, but what you describe may be an emergency. **Call 112 now.**":"I can't reach the assistant right now. Check your connection and try again. For anything urgent, call 112 or open First aid in Care."})}
   clearTimeout(slowT);slow=false;busy=false;live='';rmode=false;showAlert(false);img=null;thumb=null;$('#prev').style.display='none';save();draw();return MS[MS.length-1];
 }
@@ -503,7 +502,7 @@ While asking, reply ONLY with JSON: {"done":false,"question":"<one short questio
 When finished, or when must_finish is true, reply ONLY with JSON: {"done":true,"urgency":"routine|soon|urgent|emergency","summary":"<2-3 plain sentences on what the answers suggest and why this urgency>","possible_causes":["<up to 3 common, non-diagnostic possibilities>"],"self_care":["<up to 4 safe tips>"],"see_doctor_if":["<up to 4 warning signs>"]}. emergency means call 112 now (e.g. chest pain with sweating or breathlessness, stroke signs, severe breathing trouble, heavy bleeding, seizure, poisoning, thoughts of self-harm).
 Write every question, option and sentence entirely in ${S.lang}${LSC[S.lang]||''}. Keep JSON keys and urgency values in English. No markdown.`;
 async function kCall(usr){let last;for(const model of[TXT_MODEL,IMG_MODEL]){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
-  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model,temperature:.2,stream:false,messages:[{role:'system',content:kSys()},{role:'user',content:usr}]})});
+  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model,temperature:.2,messages:[{role:'system',content:kSys()},{role:'user',content:usr}]})});
    if(!r.ok)throw 0;return JSON.parse(piece(await r.json()).match(/\{[\s\S]*\}/)[0])}catch(e){last=e}finally{clearTimeout(tm)}}throw last}
 async function kNext(){K.busy=1;K.err=0;chk();
   try{const j=await kCall(JSON.stringify({complaint:K.start,age_years:ageY(),saved_conditions_or_allergies:S.profile||'none',answers_so_far:K.h.map(x=>({question:x.q,answer:x.a})),must_finish:K.h.length>=7}));
@@ -677,46 +676,49 @@ $('#nGo').onclick=nearby;
 
 /* live interface translation (cached, AI-assisted) */
 const UIK='vitals3ui';let UI={};try{UI=JSON.parse(localStorage.getItem(UIK)||'{}')}catch(e){}
-const TN=new Set(),TA=new Set(),tq=new Set(),TITLE0=document.title,ATTR=['placeholder','aria-label','alt'];let tt=0,tbusy=0,tfail=0,tbad=0,tdone=0,ttotal=0;
-const SKIP='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,script,style,textarea,input,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
-const SKIPA=SKIP.replace('textarea,input,','');
+const TN=new Set(),TA=new Set(),tq=new Set(),TITLE0=document.title,ATTR=['placeholder','aria-label','alt'];let tt=0,tbusy=0,tfail=0,tbad=0,tdone=0,ttotal=0,tretry=0,trt=0;const tpend=new Map(),tadd=(k,el)=>{let q=tpend.get(k);if(!q)tpend.set(k,q=new Set());q.add(el)};
+const inView=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>=0&&r.top<=innerHeight+150&&r.right>=0&&r.left<=innerWidth};
+const isVis=k=>{const q=tpend.get(k);if(!q)return false;for(const el of q){if(!el.isConnected){q.delete(el);continue}if(inView(el))return true}return false};
+const SKIP='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,script,style,textarea,input,[data-notr]',SKIPA='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
 const tpl=s=>{const nums=[],k=s.trim().replace(/\d+(?:[.,]\d+)?/g,m=>{nums.push(m);return'{n}'});return{k,nums}},fill=(t,nums)=>{let i=0;return t.replace(/\{n\}/g,()=>nums[i++]??'')};
 const tr=s=>{if(S.lang==='English'||!elig(s))return s;const{k,nums}=tpl(s),t=(UI[S.lang]||{})[k];return t?s.replace(s.trim(),()=>fill(t,nums)):s};
 function tNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;
   const src=n.__s!==undefined&&n.nodeValue===n.__o?n.__s:n.nodeValue;if(!elig(src))return;
   const{k,nums}=tpl(src),t=(UI[S.lang]||{})[k];n.__s=src;
-  if(t){const o=src.replace(src.trim(),()=>fill(t,nums));n.__o=o;if(n.nodeValue!==o)n.nodeValue=o;TN.add(n)}else{n.__o=src;tq.add(k)}}
+  if(t){const o=src.replace(src.trim(),()=>fill(t,nums));n.__o=o;if(n.nodeValue!==o)n.nodeValue=o;TN.add(n)}else{n.__o=src;tq.add(k);tadd(k,p)}}
 function tAttr(el){if(el.closest(SKIPA))return;for(const a of ATTR){const v=el.getAttribute(a);if(v==null)continue;el.__sa=el.__sa||{};el.__oa=el.__oa||{};
   const src=el.__sa[a]!==undefined&&v===el.__oa[a]?el.__sa[a]:v;if(!elig(src))continue;const{k,nums}=tpl(src),t=(UI[S.lang]||{})[k],o=t?fill(t,nums):src;
-  el.__sa[a]=src;el.__oa[a]=o;if(t){if(v!==o)el.setAttribute(a,o);TA.add(el)}else tq.add(k)}}
+  el.__sa[a]=src;el.__oa[a]=o;if(t){if(v!==o)el.setAttribute(a,o);TA.add(el)}else{tq.add(k);tadd(k,el)}}}
 function walk(r){if(S.lang==='English')return;
   if(r.nodeType===3)tNode(r);else{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())tNode(n);const q='[placeholder],[aria-label],[alt]';r.querySelectorAll(q).forEach(tAttr);if(r.matches&&r.matches(q))tAttr(r)}
   if(tq.size)flushT()}
-async function xlate(arr,L){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
-  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model:TXT_MODEL,temperature:0,stream:false,messages:[{role:'system',content:`Translate the UI strings of a health app into ${NATIVE[L]} (${L}). {n} stands for a number: keep every {n} exactly, where it fits the sentence. Keep these unchanged: Vitals, 112, 108, 14416, BMI, ORS, CPR, Tele-MANAS, WHO, and symbols like ✕ + − ● ○ 🌐. Use short, simple, everyday wording that a patient would understand. Return ONLY a JSON array of strings with the same length and order as the input.`},{role:'user',content:JSON.stringify(arr)}]})});
+async function xlate(arr,L){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model:TXT_MODEL,temperature:0,messages:[{role:'system',content:`Translate the UI strings of a health app into ${NATIVE[L]} (${L}). {n} stands for a number: keep every {n} exactly, where it fits the sentence. Keep these unchanged: Vitals, 112, 108, 14416, BMI, ORS, CPR, Tele-MANAS, WHO, and symbols like ✕ + − ● ○ 🌐. Use short, simple, everyday wording that a patient would understand. Return ONLY a JSON array of strings with the same length and order as the input.`},{role:'user',content:JSON.stringify(arr)}]})});
   if(!r.ok)throw 0;const a=JSON.parse(piece(await r.json()).match(/\[[\s\S]*\]/)[0]);if(!Array.isArray(a)||a.length!==arr.length)throw 0;return a}finally{clearTimeout(tm)}}
-function prog(){const b=$('#tprog');if(S.lang==='English'){b.style.display='none';b.classList.remove('busy');return}
-  if(tbusy){b.style.display='block';b.classList.add('busy');b.textContent='🌐 Translating to '+S.lang+'…'+(ttotal>60&&tdone?' '+Math.min(99,Math.round(tdone/Math.max(1,ttotal)*100))+'%':'')}
-  else if(tbad){b.classList.remove('busy');b.style.display='block';b.textContent='⟳ Translation paused. Tap to retry'}else{b.classList.remove('busy');b.style.display='none'}}
-function visKeys(){const s=new Set(),H=innerHeight,W=innerWidth,rg=document.createRange(),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  const inView=b=>b.width>0&&b.height>0&&b.bottom>0&&b.top<H&&b.right>0&&b.left<W;
-  while(n=w.nextNode()){const p=n.parentElement;if(!p||n.__s===undefined||p.closest(SKIP)||!elig(n.__s))continue;rg.selectNodeContents(n);if(inView(rg.getBoundingClientRect()))s.add(tpl(n.__s).k)}
-  document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(el=>{if(el.closest(SKIPA)||!inView(el.getBoundingClientRect()))return;for(const a of ATTR){const v=el.__sa&&el.__sa[a];if(v!==undefined&&elig(v))s.add(tpl(v).k)}});
-  return s}
-const chunkT=(keys,maxN,maxC)=>{const out=[];let cur=[],ch=0;for(const k of keys){if(cur.length&&(cur.length>=maxN||ch+k.length>maxC)){out.push(cur);cur=[];ch=0}cur.push(k);ch+=k.length}if(cur.length)out.push(cur);return out};
-/* what the person can see right now is translated first; the rest follows in bigger batches */
-async function runT(){if(tbusy||S.lang==='English')return;tbusy=1;tbad=0;const L=S.lang,c=UI[L]=UI[L]||{};prog();
-  try{for(let g=0;g<4&&tq.size;g++){const todo=[...tq].filter(k=>!c[k]);tq.clear();if(!todo.length)break;
-    const vk=visKeys(),vis=todo.filter(k=>vk.has(k)),rest=todo.filter(k=>!vk.has(k));
-    const bs=[...chunkT(vis,40,3000),...chunkT(rest,60,3500)];ttotal=todo.length;tdone=0;let ix=0,fail=0;prog();
-    await Promise.all([0,1].map(async()=>{while(ix<bs.length){const b=bs[ix++];if(S.lang!==L)return;let o=null;
-      for(let t=0;t<3&&!o;t++){try{o=await xlate(b,L)}catch(e){if(t<2)await new Promise(z=>setTimeout(z,900*(t+1)))}}
-      if(!o){fail++;continue}
-      b.forEach((k,i)=>{const t=o[i];if(typeof t==='string'&&t.trim()&&(t.match(/\{n\}/g)||[]).length===(k.match(/\{n\}/g)||[]).length)c[k]=t.trim()});
+function prog(){const b=$('#tprog');if(S.lang==='English'){b.style.display='none';return}
+  const n=NATIVE[S.lang];
+  if(tbusy){b.style.display='block';b.textContent='🌐 Translating to '+n+'… '+Math.min(99,Math.round(tdone/Math.max(1,ttotal)*100))+'%'}
+  else if(trt){b.style.display='block';b.textContent='🌐 Translating to '+n+'… retrying'}
+  else if(tbad){b.style.display='block';b.textContent='🌐 Translation paused · tap to retry'}
+  else b.style.display='none'}
+async function runT(){if(tbusy||S.lang==='English')return;tbusy=1;tbad=0;clearTimeout(trt);trt=0;const L=S.lang,c=UI[L]=UI[L]||{};let failed=[];ttotal=0;tdone=0;prog();
+  try{for(let g=0;g<4&&tq.size;g++){
+    const pool=new Set([...tq].filter(k=>!c[k]));tq.clear();if(!pool.size)break;
+    ttotal=pool.size;tdone=0;prog();
+    /* visible text first: every pull re-checks what is on screen right now */
+    const nextB=()=>{if(!pool.size)return null;const vis=[...pool].filter(isVis),b=vis.length?vis.slice(0,12):[...pool].slice(0,25);b.forEach(k=>pool.delete(k));return b};
+    await Promise.all([0,1,2].map(async()=>{let b;while(b=nextB()){if(S.lang!==L)return;let o=null;
+      for(let t=0;t<3&&!o;t++){try{o=await xlate(b,L)}catch(e){await new Promise(z=>setTimeout(z,500*(t+1)))}}
+      if(!o){failed.push(...b);continue}
+      b.forEach((k,i)=>{const t=o[i];if(typeof t==='string'&&t.trim()&&(t.match(/\{n\}/g)||[]).length===(k.match(/\{n\}/g)||[]).length){c[k]=t.trim();tpend.delete(k)}else failed.push(k)});
       tdone+=b.length;prog();walk(document.body);try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}}}));
-    if(fail){tfail=Date.now();tbad=1;break}}
-  }finally{tbusy=0;document.title=tr(TITLE0);if(S.lang===L){draw();if($('#tr').classList.contains('on'))tourR()}prog()}}
-function flushT(){clearTimeout(tt);tt=setTimeout(()=>{if(!tbusy&&tq.size&&Date.now()-tfail>30000&&S.lang!=='English')runT()},150)}
+  }}finally{tbusy=0;document.title=tr(TITLE0);
+    if(S.lang===L){failed=failed.filter(k=>!c[k]);
+      if(failed.length){failed.forEach(k=>tq.add(k));if(++tretry<=4)trt=setTimeout(()=>{trt=0;runT()},2500*tretry);else tbad=1}else tretry=0;
+      draw();if($('#tr').classList.contains('on'))tourR()}
+    else if(S.lang!=='English'&&tq.size)setTimeout(runT,0);
+    prog()}}
+function flushT(){clearTimeout(tt);tt=setTimeout(()=>{if(!tbusy&&!trt&&!tbad&&tq.size&&S.lang!=='English')runT()},150)}
 new MutationObserver(ms=>{if(S.lang==='English')return;ms.forEach(m=>{if(m.type==='characterData')tNode(m.target);else if(m.type==='attributes')tAttr(m.target);else m.addedNodes.forEach(n=>(n.nodeType===3||n.nodeType===1)&&walk(n))});if(tq.size)flushT()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 const extraStrings=()=>[...Object.values(URGL),...TIPS,...TOPICS,...TOUR.English,...Object.keys(AREAS),...Object.values(AREAS).flat().map(x=>x.replace(/[!*]$/,'')),...Object.values(CARE),...UIP.map(x=>x[0]),WEL.English(''),
  'Since today','A few days','1–2 weeks','Longer','Mild, I can carry on','Moderate, it slows me down','Severe, it stops me','Back','Next','Start again','Doctor summary','Talk it through with Vitals','Call 112','Yes, save','No','OK','Try again',
@@ -725,10 +727,10 @@ const extraStrings=()=>[...Object.values(URGL),...TIPS,...TOPICS,...TOUR.English
  'These symptoms can be serious. Call 112 or go to the nearest emergency room now.','Book a doctor visit today if you can.','Arrange a doctor visit in the next few days, sooner if it gets worse.',
  'Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.','Log out? Chats and health notes saved on this device will be cleared.','Could not read that photo. Try a JPG or PNG.','Voice input needs Chrome or Safari over HTTPS.'];
 function applyLang(){
-  if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear();tq.clear();tbad=0;document.title=TITLE0;prog();return}
-  tfail=0;const c=UI[S.lang]||{};extraStrings().forEach(x=>{const k=tpl(x).k;if(elig(k)&&!c[k])tq.add(k)});walk(document.body);document.title=tr(TITLE0);if(tq.size)runT();prog()}
-function setLang(v){stopSpeak();S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
-$('#vlang').innerHTML=$('#lang').innerHTML;$('#tprog').onclick=()=>{tfail=0;applyLang()};
+  if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear();tq.clear();tpend.clear();tbad=0;tretry=0;clearTimeout(trt);trt=0;document.title=TITLE0;prog();return}
+  tretry=0;tbad=0;clearTimeout(trt);trt=0;const c=UI[S.lang]||{};extraStrings().forEach(x=>{const k=tpl(x).k;if(elig(k)&&!c[k])tq.add(k)});walk(document.body);document.title=tr(TITLE0);if(tq.size)runT();prog()}
+function setLang(v){S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
+$('#vlang').innerHTML=$('#lang').innerHTML;$('#tprog').onclick=()=>{tretry=0;tbad=0;applyLang()};
 $('#lang2').innerHTML=$('#lang').innerHTML;$('#lang2').value=S.lang;$('#lang2').onchange=e=>setLang(e.target.value);
 
 /* extra() additions: chart, schedule, nearby chips, language */
@@ -758,8 +760,10 @@ $('#trN').onclick=()=>{if(ts>=(TOUR[S.lang]||TOUR.English).length-1)return tourE
 /* vaccines, allergies, tip */
 function extra(){
   extra2();
+  if(document.activeElement!==$('#alIn'))$('#alIn').value=S.profile;
   $('#vl').innerHTML=S.vacc.length?S.vacc.map(v=>`<div class="li"><span><span data-notr>${esc(v.n)}</span> <small class="mute">${v.d?'<span data-notr>'+new Date(v.d+'T00:00').toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})+'</span>':'date not recorded'}</small></span><button class="ib" data-vdel="${v.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mute">Log vaccines you have had and when.</p>';
   $('#alNow').innerHTML=S.profile?'Vitals will keep this in mind: <span data-notr>'+esc(S.profile)+'</span>':'Nothing saved yet. Notes here shape the answers you get.';
+  $('#alNow').insertAdjacentHTML('beforeend',window.__cloudErr?'<br><small>Could not reach your account storage. Saved on this device only.</small>':window.__uid?'<br><small>Saved to your account, so it follows you to other devices.</small>':'<br><small>Saved on this device only. Log in to keep it across devices.</small>');
   $('#tipCard').style.display=S.tipDay===today()?'none':'flex';
 }
 $('#alIn').value=S.profile;
@@ -773,7 +777,7 @@ $('#histBtn').onclick=()=>{histR();$('#hist').classList.add('on')};$('#histX').o
 document.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-vdel]')){S.vacc=S.vacc.filter(v=>v.id!=b.dataset.vdel);render()}
   else if(b=t.closest('[data-cdel]')){S.convs=S.convs.filter(c=>c.id!=b.dataset.cdel);if(S.cur==b.dataset.cdel)S.cur=null;save();draw();histR()}
-  else if(b=t.closest('[data-conv]')){S.cur=+b.dataset.conv;save();$('#hist').classList.remove('on');go('ask');draw()}
+  else if(b=t.closest('[data-conv]')){S.cur=+b.dataset.conv;stick=true;save();$('#hist').classList.remove('on');go('ask');draw()}
   else if(b=t.closest('[data-unpin]')){const[c,i]=b.dataset.unpin.split(':');S.convs.find(x=>x.id==c).msgs[i].pin=false;save();more();draw()}});
 function more(){
   const pins=[];S.convs.forEach(c=>c.msgs.forEach((m,i)=>{if(m.pin)pins.push([c,m,i])}));
@@ -797,24 +801,17 @@ $('#fbSend').onclick=()=>{const m=$('#fb').value.trim();if(!m)return;S.fbs.push(
 let pendM=null;
 function needMic(cb){if(S.micOk)cb();else{pendM=cb;$('#micd').showModal()}}
 $('#micYes').onclick=()=>{S.micOk=true;save();$('#micd').close();pendM&&pendM()};$('#micNo').onclick=()=>$('#micd').close();
-const V={on:false,r:null,barged:false,st:'idle'},vS=t=>{$('#vst').textContent=t;vState(/Listening/.test(t)?'listen':/Thinking/.test(t)?'think':/Speaking/.test(t)?'speak':'idle')};
+const V={on:false,r:null,barged:false,st:'idle',mm:false,mv:false},vS=t=>{$('#vst').textContent=t;vState(/Listening/.test(t)?'listen':/Thinking/.test(t)?'think':/Speaking/.test(t)?'speak':'idle')};
 function vState(s){V.st=s;const b=$('#vc');['idle','listen','think','speak'].forEach(x=>b.classList.toggle('s-'+x,x===s))}
 const mkUtt=txt=>{const u=new SpeechSynthesisUtterance(txt),L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();u.lang=LANGS[VL()];const v=vs.find(x=>x.voiceURI===S.voice&&x.lang.toLowerCase().startsWith(L))||vs.find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;return u};
 function speakAll(txt,done){const ps=txt.match(/[^.!?।\n]+[.!?।]*\s*/g)||[txt];ps.forEach((p,i)=>{const u=mkUtt(p);if(i===ps.length-1&&done)u.onend=done;speechSynthesis.speak(u)})}
-var spkI=-1;
-function spkUI(){const b=$('#stopSpk');if(b)b.style.display=spkI>=0?'block':'none'}
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(spkI>=0){spkI=-1;draw()}spkUI()}
-$('#stopSpk').onclick=stopSpeak;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&spkI>=0)stopSpeak()});
-addEventListener('pagehide',()=>{try{speechSynthesis.cancel()}catch(e){}});
-$('#voiceBtn').addEventListener('click',()=>{if(spkI>=0)stopSpeak()});
 function fillVoices(){const sel=$('#vvoice');if(!sel||!('speechSynthesis' in window))return;const L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(L));
   sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (online)'}</option>`).join(''):`<option value="">Device default (no ${esc(VL())} voice installed)</option>`;
   if(vs.length)sel.value=vs.some(v=>v.voiceURI===S.voice)?S.voice:vs[0].voiceURI}
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
 /* barge-in: listen while Vitals speaks; sensitivity decides how easily we interrupt */
 const BG={low:{m:2.4,f:.09,ms:500},med:{m:1.8,f:.06,ms:320},high:{m:1.4,f:.04,ms:200}};let bgS=null;
-async function startBarge(){stopBarge();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+async function startBarge(){stopBarge();if(V.mm||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
   try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
     if(!V.on||V.st!=='speak'){st.getTracks().forEach(t=>t.stop());return}
     const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC(),an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(st).connect(an);
@@ -826,18 +823,23 @@ async function startBarge(){stopBarge();if(!navigator.mediaDevices||!navigator.m
     bgS={st,ctx,iv}}catch(e){}}
 function stopBarge(){if(!bgS)return;clearInterval(bgS.iv);bgS.st.getTracks().forEach(t=>t.stop());try{bgS.ctx.close()}catch(e){}bgS=null}
 function vListen(){
-  if(!V.on)return;if(!SR)return vS('Voice input needs Chrome or Safari over HTTPS.');
+  if(!V.on)return;if(V.mm)return vS('Mic muted');if(!SR)return vS('Voice input needs Chrome or Safari over HTTPS.');
   const r=new SR();V.r=r;r.lang=LANGS[VL()];
-  r.onstart=()=>{$('#vc').classList.add('on');vS('Listening…')};r.onend=()=>$('#vc').classList.remove('on');r.onerror=()=>vS('Tap to speak');
+  r.onstart=()=>{$('#vc').classList.add('on');vS('Listening…')};r.onend=()=>$('#vc').classList.remove('on');r.onerror=()=>vS(V.mm?'Mic muted':'Tap to speak');
   r.onresult=async e=>{const t=e.results[0][0].transcript;$('#vtr').textContent=t;vS('Thinking…');const m=await send(t);if(!V.on||!m)return;
-    const plain=m.text.replace(/\*\*/g,'');$('#v112').style.display=m.urg==='emergency'?'inline-flex':'none';$('#vsub').style.display='block';$('#vsub').textContent=plain;vS('Speaking…');V.barged=false;
-    speechSynthesis.cancel();speakAll(plain,()=>{stopBarge();if(V.barged){V.barged=false;return}vS('Tap to speak');if(V.on&&$('#vcont').checked)vListen()});startBarge()};
+    const plain=m.text.replace(/\*\*/g,'');$('#v112').style.display=m.urg==='emergency'?'inline-flex':'none';$('#vsub').style.display='block';$('#vsub').textContent=plain;V.barged=false;const after=()=>{stopBarge();if(V.barged){V.barged=false;return}vS(V.mm?'Mic muted':'Tap to speak');if(V.on&&$('#vcont').checked&&!V.mm)vListen()};
+    if(V.mv)after();else{vS('Speaking…');speechSynthesis.cancel();speakAll(plain,after);startBarge()}};
   r.start()}
 $('#voiceBtn').onclick=()=>{V.on=true;$('#vo').classList.add('on');vS('Tap to speak');$('#vtr').textContent='';$('#vsub').style.display='none';$('#vlang').value=S.vlang||S.lang;fillVoices();$('#vbarge').value=S.vbarge||'low'};$('#vlang').onchange=e=>{S.vlang=e.target.value;save();fillVoices()};
 $('#vc').onclick=()=>{V.barged=true;speechSynthesis.cancel();stopBarge();needMic(vListen)};
 $('#vx').onclick=()=>{V.on=false;V.barged=false;speechSynthesis.cancel();stopBarge();try{V.r&&V.r.abort()}catch(e){}$('#vo').classList.remove('on');vState('idle')};
 $('#vvoice').onchange=e=>{S.voice=e.target.value;save()};
 $('#vbarge').onchange=e=>{S.vbarge=e.target.value;save()};
+$('#vmuteMic').onclick=()=>{V.mm=!V.mm;$('#vmuteMic').textContent=V.mm?'Unmute mic':'Mute mic';
+  if(V.mm){stopBarge();try{V.r&&V.r.abort()}catch(e){}$('#vc').classList.remove('on');if(V.st!=='speak'&&V.st!=='think')vS('Mic muted')}
+  else if(V.st==='idle')vS('Tap to speak')};
+$('#vmuteVoice').onclick=()=>{V.mv=!V.mv;$('#vmuteVoice').textContent=V.mv?'Unmute voice':'Mute voice';
+  if(V.mv&&V.st==='speak'){V.barged=true;speechSynthesis.cancel();stopBarge();vS(V.mm?'Mic muted':'Tap to speak')}};
 vState('idle');
 
 /* auth (Firebase) */
@@ -847,7 +849,13 @@ const AE={'auth/email-already-in-use':'That email already has an account. Try lo
 const lib=()=>Promise.race([new Promise(r=>window.__vitalsAuth?r(window.__vitalsAuth):window.addEventListener('vitalsAuthReady',()=>r(window.__vitalsAuth),{once:true})),new Promise((_,j)=>setTimeout(()=>j({code:'auth/network-request-failed'}),7000))]);
 function aTab(m){aMode=m;$('#aPw').autocomplete=m==='signup'?'new-password':'current-password';$('#tLogin').classList.toggle('on',m==='login');$('#tSign').classList.toggle('on',m==='signup');$$('.su').forEach(e=>e.style.display=m==='signup'?'block':'none');$('#aGo').textContent=m==='signup'?'Sign up':'Log in';msgA('');$('#aRe').style.display='none'}
 $('#tLogin').onclick=()=>aTab('login');$('#tSign').onclick=()=>aTab('signup');['aName','aEmail','aPw','aPw2'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
-function startApp(){$('#auth').classList.remove('on');render();draw();if(!S.onboarded)tour()}
+function startApp(){$('#auth').classList.remove('on');render();draw();if(!S.onboarded)tour();lib().then(l=>{const u=l.auth.currentUser;if(u&&u.emailVerified)cloudLoad(l,u)}).catch(()=>{})}
+/* allergy and condition notes follow the account (Firestore users/{uid}); guests stay on this device */
+async function cloudLoad(l,u){try{const f=await window.__vitalsDb,sn=await f.getDoc(f.doc(f.db,'users',u.uid)),d=sn.exists()?sn.data():null;
+  if(d&&typeof d.profile==='string'){S.profile=d.profile}else if(S.profile){await f.setDoc(f.doc(f.db,'users',u.uid),{profile:S.profile,updated:Date.now()},{merge:true})}
+  window.__cp=S.profile;window.__uid=u.uid;window.__cloudOk=1;window.__cloudErr=0;save();render()}catch(e){window.__cloudErr=1;window.__uid=null;render()}}
+function cloudSync(){if(!window.__uid||S.profile===window.__cp)return;window.__cp=S.profile;clearTimeout(window.__ct);window.__ct=setTimeout(cloudPush,700)}
+async function cloudPush(){try{const f=await window.__vitalsDb;await f.setDoc(f.doc(f.db,'users',window.__uid),{profile:S.profile||'',updated:Date.now()},{merge:true});window.__cloudErr=0}catch(e){window.__cloudErr=1}render()}
 $('#aGuest').onclick=()=>{S.guest=true;save();startApp()};
 $('#aGo').onclick=async()=>{
   msgA('');const n=$('#aName').value.trim(),em=$('#aEmail').value.trim(),pw=$('#aPw').value;
@@ -860,13 +868,13 @@ $('#aGo').onclick=async()=>{
   }catch(err){msgA(AE[err.code]||`Something went wrong (${err.code||err.message}). You can continue as guest.`,'err')}
   finally{b.disabled=false;b.textContent=aMode==='signup'?'Sign up':'Log in'}};
 $('#aRe').onclick=async()=>{if(!pendU)return;try{const l=await lib();await l.sendEmailVerification(pendU);msgA('Verification email resent. Check your inbox.','ok')}catch(e){msgA(AE[e.code]||'Could not resend. Try again later.','err')}};
-$('#out').onclick=async()=>{if(!confirm(tr('Log out? Chats and health notes saved on this device will be cleared.')))return;window.__out=1;try{const l=await lib();await l.signOut(l.auth)}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem(UIK);location.reload()};
+$('#out').onclick=async()=>{if(!confirm(tr('Log out? Chats and health notes saved on this device will be cleared.')))return;window.__out=1;window.__uid=null;try{const l=await lib();await l.signOut(l.auth)}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem(UIK);location.reload()};
 if(S.guest)startApp();
 else lib().then(l=>{let d=0;l.onAuthStateChanged(l.auth,u=>{if(d)return;d=1;if(u&&u.emailVerified){S.name=u.displayName||S.name;save();startApp()}else $('#auth').classList.remove('wait')})}).catch(()=>$('#auth').classList.remove('wait'));
 
 function nextVisitor(){
  if(!confirm(tr('Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.')))return;
- stopSpeak();
+ try{speechSynthesis.cancel()}catch(e){}
  if(V.on)$('#vx').click();
  const k={fbs:S.fbs,theme:S.theme,guest:S.guest,micOk:S.micOk,voice:S.voice,vbarge:S.vbarge,visitors:(S.visitors||0)+1};
  S=Object.assign(DEF(),k);
