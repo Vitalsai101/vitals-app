@@ -23,7 +23,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rail .logo{margin-bottom:18px}.logo path{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1.4s .2s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .nb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;border:0;background:none;border-radius:14px;font-size:12px;font-weight:500;opacity:.7}
-.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}#tprog{position:fixed;left:14px;bottom:14px;z-index:60;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:none;cursor:pointer}
+.nb.on{background:rgba(255,255,255,.14);opacity:1}.nb:hover{opacity:1}#nextV{background:var(--cit);color:#2b2300;opacity:1;font-weight:600;margin-bottom:6px;line-height:1.15;text-align:center}.wait .auth{visibility:hidden}#tprog{position:fixed;right:14px;bottom:14px;max-width:calc(100vw - 28px);z-index:60;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;display:none;cursor:pointer}
+#stopSpk{position:fixed;right:14px;bottom:64px;z-index:61;display:none;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.acts button.on{color:var(--coral)}
+#tprog.busy{animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{opacity:.72}}
 .rail .sp{flex:1}
 main{width:100%;max-width:940px;margin:0 auto;padding:26px 22px 40px}
 .v{display:none}.v.on{display:block}
@@ -91,7 +94,8 @@ dialog::backdrop{background:rgba(3,15,18,.6)}
 @media(max-width:760px){
  #app{grid-template-columns:1fr}
  .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:15}
- .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}.nb{padding:7px 0}
+ .rail .logo,.rail .sp,#nextV{display:none}#tprog{bottom:76px}#stopSpk{bottom:126px}
+.nb{padding:7px 0}
  main{padding:20px 16px 96px}#v-ask.on{height:calc(100dvh - 130px)}
  .hero{grid-template-columns:1fr;justify-items:center}.g2,.g3{grid-template-columns:1fr}
  .top{padding-right:130px}.top p{display:none}
@@ -155,7 +159,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <symbol id="pin" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></symbol>
 <symbol id="spk" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></symbol>
-<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol> <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
 </defs></svg>
@@ -301,7 +305,7 @@ html.big body{font-size:19px}html.hc{--mute:#33565c;--line:#6f9298;--btn:#0A5560
 <dialog id="sosd"><h2 style="margin-bottom:10px">Is this an emergency?</h2><p class="mute">If someone isn't breathing, has chest pain, severe bleeding, stroke signs or is in danger, call now.</p>
   <div class="grid" style="margin-top:14px"><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a><a class="btn ghost" style="text-decoration:none" href="tel:108">Call ambulance 108</a><button class="btn ghost" onclick="sosd.close();go('care')">First aid guides</button><button class="btn ghost" onclick="sosd.close()">Close</button></div></dialog>
 
-<div id="sumP"></div><button id="tprog" data-notr aria-label="Retry translation"></button>
+<div id="sumP"></div><button id="stopSpk" aria-label="Stop speaking">⏹ Stop speaking</button><button id="tprog" data-notr aria-label="Retry translation"></button>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signOut,updateProfile,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -315,7 +319,7 @@ window.dispatchEvent(new Event('vitalsAuthReady'));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NEW_API='https://aaravbansal--fdd95510f14711f19afc1607ee4eb77e.web.val.run';
 const PROXY=NEW_API;
-const TXT_MODEL="gemini-3.8-flash",IMG_MODEL="gemini-3.8-flash";
+const TXT_MODEL="gemini-3.1-flash-lite",IMG_MODEL="gemini-3.8-flash";
 const LSC={Telugu:' (Telugu script)',Kannada:' (Kannada script)',Gujarati:' (Gujarati script)',Malayalam:' (Malayalam script)',Punjabi:' (Gurmukhi script)',Urdu:' (Urdu script)',Hindi:' (Devanagari script)',Marathi:' (natural Marathi in Devanagari script, not Hindi)',Bengali:' (Bengali script)',Tamil:' (Tamil script)'};
 const LANGS={English:'en-IN',Hindi:'hi-IN',Bengali:'bn-IN',Tamil:'ta-IN',Marathi:'mr-IN',Telugu:'te-IN',Kannada:'kn-IN',Gujarati:'gu-IN',Malayalam:'ml-IN',Punjabi:'pa-IN',Urdu:'ur-IN',Spanish:'es-ES',French:'fr-FR'};
 const NATIVE={English:'English',Hindi:'हिंदी',Bengali:'বাংলা',Tamil:'தமிழ்',Marathi:'मराठी',Telugu:'తెలుగు',Kannada:'ಕನ್ನಡ',Gujarati:'ગુજરાતી',Malayalam:'മലയാളം',Punjabi:'ਪੰਜਾਬੀ',Urdu:'اردو',Spanish:'Español',French:'Français'};
@@ -333,7 +337,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 
 /* ---------- navigation ---------- */
-function go(v){$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='ask')$('#thread').scrollTop=1e9;if(v==='more')more();scrollTo(0,0)}
+function go(v){stopSpeak();$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='ask')$('#thread').scrollTop=1e9;if(v==='more')more();scrollTo(0,0)}
 $$('.nb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#sos').onclick=()=>$('#sosd').showModal();
 const setTheme=t=>{document.documentElement.dataset.theme=t;S.theme=t;save()};
@@ -455,7 +459,7 @@ const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>
 function draw(){
   const th=$('#thread'),st0=th.scrollTop,near=th.scrollHeight-th.scrollTop-th.clientHeight<90;
   th.innerHTML=CH().length?CH().map((m,i)=>m.role==='user'?`<div class="m u">${m.thumb?`<img class="mt" data-big="${i}" src="${m.thumb}" alt="Attached photo">`:(m.photo?'📷 ':'')}<span data-notr>${esc(m.text)}</span></div>`:
-   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" aria-label="Listen">${ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
+   `<div class="m a">${m.urg&&m.urg!=='routine'||m.urg==='routine'&&m.fresh?`<span class="urg ${m.urg}">${URGL[m.urg]}</span>`:''}<div data-notr>${md(m.text)}</div>${offHtml(m,i)}${srcHtml(m,i)}${m.urg==='emergency'?`<p><a class="btn" style="background:var(--coral);text-decoration:none" href="tel:112">Call 112</a>${m.crisis?` <a class="btn ghost" style="text-decoration:none" href="tel:14416">Tele-MANAS 14416</a>`:''}</p>`:''}<div class="acts"><button data-act="copy:${i}" aria-label="Copy">${ic('copy')}</button><button data-act="spk:${i}" class="${spkI===i?'on':''}" aria-label="${spkI===i?'Stop listening':'Listen'}">${spkI===i?ic('stop'):ic('spk')}</button><button data-act="pin:${i}" aria-label="Pin" style="${m.pin?'color:var(--coral)':''}">${ic('pin')}</button></div></div>`).join('')
    :`<div class="m a"><p data-notr>${esc(welcome())}</p></div>`;
   if(busy&&busyConv===S.cur)th.insertAdjacentHTML('beforeend',live?`<div class="m a"><div data-notr>${md(live)}</div></div>`:'<div class="m a typing"><i></i><i></i><i></i></div>'+(slow?'<div class="mute" style="font-size:13px;padding:0 8px">Still working on it… the AI service is slow right now.</div>':''));
   const last=CH()[CH().length-1];
@@ -464,7 +468,7 @@ function draw(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const[a,i]=b.dataset.act.split(':'),m=CH()[i];
   if(a==='copy')navigator.clipboard?.writeText(m.text);
-  if(a==='spk'){speechSynthesis.cancel();speakAll(m.text.replace(/\*\*/g,''))}
+  if(a==='spk'){const k=+i;if(spkI===k){stopSpeak();return}speechSynthesis.cancel();spkI=k;draw();spkUI();speakAll(m.text.replace(/\*\*/g,''),()=>{if(spkI===k){spkI=-1;draw();spkUI()}})}
   if(a==='pin'){m.pin=!m.pin;save();draw()}});
 async function send(text){
   text=(text||'').trim();if((!text&&!img)||busy)return;
@@ -502,7 +506,7 @@ While asking, reply ONLY with JSON: {"done":false,"question":"<one short questio
 When finished, or when must_finish is true, reply ONLY with JSON: {"done":true,"urgency":"routine|soon|urgent|emergency","summary":"<2-3 plain sentences on what the answers suggest and why this urgency>","possible_causes":["<up to 3 common, non-diagnostic possibilities>"],"self_care":["<up to 4 safe tips>"],"see_doctor_if":["<up to 4 warning signs>"]}. emergency means call 112 now (e.g. chest pain with sweating or breathlessness, stroke signs, severe breathing trouble, heavy bleeding, seizure, poisoning, thoughts of self-harm).
 Write every question, option and sentence entirely in ${S.lang}${LSC[S.lang]||''}. Keep JSON keys and urgency values in English. No markdown.`;
 async function kCall(usr){let last;for(const model of[TXT_MODEL,IMG_MODEL]){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
-  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model,temperature:.2,messages:[{role:'system',content:kSys()},{role:'user',content:usr}]})});
+  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model,temperature:.2,stream:false,messages:[{role:'system',content:kSys()},{role:'user',content:usr}]})});
    if(!r.ok)throw 0;return JSON.parse(piece(await r.json()).match(/\{[\s\S]*\}/)[0])}catch(e){last=e}finally{clearTimeout(tm)}}throw last}
 async function kNext(){K.busy=1;K.err=0;chk();
   try{const j=await kCall(JSON.stringify({complaint:K.start,age_years:ageY(),saved_conditions_or_allergies:S.profile||'none',answers_so_far:K.h.map(x=>({question:x.q,answer:x.a})),must_finish:K.h.length>=7}));
@@ -676,49 +680,46 @@ $('#nGo').onclick=nearby;
 
 /* live interface translation (cached, AI-assisted) */
 const UIK='vitals3ui';let UI={};try{UI=JSON.parse(localStorage.getItem(UIK)||'{}')}catch(e){}
-const TN=new Set(),TA=new Set(),tq=new Set(),TITLE0=document.title,ATTR=['placeholder','aria-label','alt'];let tt=0,tbusy=0,tfail=0,tbad=0,tdone=0,ttotal=0,tretry=0,trt=0;const tpend=new Map(),tadd=(k,el)=>{let q=tpend.get(k);if(!q)tpend.set(k,q=new Set());q.add(el)};
-const inView=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>=0&&r.top<=innerHeight+150&&r.right>=0&&r.left<=innerWidth};
-const isVis=k=>{const q=tpend.get(k);if(!q)return false;for(const el of q){if(!el.isConnected){q.delete(el);continue}if(inView(el))return true}return false};
-const SKIP='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,script,style,textarea,input,[data-notr]',SKIPA='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
+const TN=new Set(),TA=new Set(),tq=new Set(),TITLE0=document.title,ATTR=['placeholder','aria-label','alt'];let tt=0,tbusy=0,tfail=0,tbad=0,tdone=0,ttotal=0;
+const SKIP='#vsub,#vtr,#fu,#sumP,#lang,#lang2,#vlang,#vvoice,#tprog,script,style,textarea,input,[data-notr]',elig=t=>/[A-Za-z]{2}/.test(t);
+const SKIPA=SKIP.replace('textarea,input,','');
 const tpl=s=>{const nums=[],k=s.trim().replace(/\d+(?:[.,]\d+)?/g,m=>{nums.push(m);return'{n}'});return{k,nums}},fill=(t,nums)=>{let i=0;return t.replace(/\{n\}/g,()=>nums[i++]??'')};
 const tr=s=>{if(S.lang==='English'||!elig(s))return s;const{k,nums}=tpl(s),t=(UI[S.lang]||{})[k];return t?s.replace(s.trim(),()=>fill(t,nums)):s};
 function tNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;
   const src=n.__s!==undefined&&n.nodeValue===n.__o?n.__s:n.nodeValue;if(!elig(src))return;
   const{k,nums}=tpl(src),t=(UI[S.lang]||{})[k];n.__s=src;
-  if(t){const o=src.replace(src.trim(),()=>fill(t,nums));n.__o=o;if(n.nodeValue!==o)n.nodeValue=o;TN.add(n)}else{n.__o=src;tq.add(k);tadd(k,p)}}
+  if(t){const o=src.replace(src.trim(),()=>fill(t,nums));n.__o=o;if(n.nodeValue!==o)n.nodeValue=o;TN.add(n)}else{n.__o=src;tq.add(k)}}
 function tAttr(el){if(el.closest(SKIPA))return;for(const a of ATTR){const v=el.getAttribute(a);if(v==null)continue;el.__sa=el.__sa||{};el.__oa=el.__oa||{};
   const src=el.__sa[a]!==undefined&&v===el.__oa[a]?el.__sa[a]:v;if(!elig(src))continue;const{k,nums}=tpl(src),t=(UI[S.lang]||{})[k],o=t?fill(t,nums):src;
-  el.__sa[a]=src;el.__oa[a]=o;if(t){if(v!==o)el.setAttribute(a,o);TA.add(el)}else{tq.add(k);tadd(k,el)}}}
+  el.__sa[a]=src;el.__oa[a]=o;if(t){if(v!==o)el.setAttribute(a,o);TA.add(el)}else tq.add(k)}}
 function walk(r){if(S.lang==='English')return;
   if(r.nodeType===3)tNode(r);else{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())tNode(n);const q='[placeholder],[aria-label],[alt]';r.querySelectorAll(q).forEach(tAttr);if(r.matches&&r.matches(q))tAttr(r)}
   if(tq.size)flushT()}
-async function xlate(arr,L){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
-  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model:TXT_MODEL,temperature:0,messages:[{role:'system',content:`Translate the UI strings of a health app into ${NATIVE[L]} (${L}). {n} stands for a number: keep every {n} exactly, where it fits the sentence. Keep these unchanged: Vitals, 112, 108, 14416, BMI, ORS, CPR, Tele-MANAS, WHO, and symbols like ✕ + − ● ○ 🌐. Use short, simple, everyday wording that a patient would understand. Return ONLY a JSON array of strings with the same length and order as the input.`},{role:'user',content:JSON.stringify(arr)}]})});
+async function xlate(arr,L){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);
+  try{const r=await fetch(NEW_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model:TXT_MODEL,temperature:0,stream:false,messages:[{role:'system',content:`Translate the UI strings of a health app into ${NATIVE[L]} (${L}). {n} stands for a number: keep every {n} exactly, where it fits the sentence. Keep these unchanged: Vitals, 112, 108, 14416, BMI, ORS, CPR, Tele-MANAS, WHO, and symbols like ✕ + − ● ○ 🌐. Use short, simple, everyday wording that a patient would understand. Return ONLY a JSON array of strings with the same length and order as the input.`},{role:'user',content:JSON.stringify(arr)}]})});
   if(!r.ok)throw 0;const a=JSON.parse(piece(await r.json()).match(/\[[\s\S]*\]/)[0]);if(!Array.isArray(a)||a.length!==arr.length)throw 0;return a}finally{clearTimeout(tm)}}
-function prog(){const b=$('#tprog');if(S.lang==='English'){b.style.display='none';return}
-  const n=NATIVE[S.lang];
-  if(tbusy){b.style.display='block';b.textContent='🌐 Translating to '+n+'… '+Math.min(99,Math.round(tdone/Math.max(1,ttotal)*100))+'%'}
-  else if(trt){b.style.display='block';b.textContent='🌐 Translating to '+n+'… retrying'}
-  else if(tbad){b.style.display='block';b.textContent='🌐 Translation paused · tap to retry'}
-  else b.style.display='none'}
-async function runT(){if(tbusy||S.lang==='English')return;tbusy=1;tbad=0;clearTimeout(trt);trt=0;const L=S.lang,c=UI[L]=UI[L]||{};let failed=[];ttotal=0;tdone=0;prog();
-  try{for(let g=0;g<4&&tq.size;g++){
-    const pool=new Set([...tq].filter(k=>!c[k]));tq.clear();if(!pool.size)break;
-    ttotal=pool.size;tdone=0;prog();
-    /* visible text first: every pull re-checks what is on screen right now */
-    const nextB=()=>{if(!pool.size)return null;const vis=[...pool].filter(isVis),b=vis.length?vis.slice(0,12):[...pool].slice(0,25);b.forEach(k=>pool.delete(k));return b};
-    await Promise.all([0,1,2].map(async()=>{let b;while(b=nextB()){if(S.lang!==L)return;let o=null;
-      for(let t=0;t<3&&!o;t++){try{o=await xlate(b,L)}catch(e){await new Promise(z=>setTimeout(z,500*(t+1)))}}
-      if(!o){failed.push(...b);continue}
-      b.forEach((k,i)=>{const t=o[i];if(typeof t==='string'&&t.trim()&&(t.match(/\{n\}/g)||[]).length===(k.match(/\{n\}/g)||[]).length){c[k]=t.trim();tpend.delete(k)}else failed.push(k)});
+function prog(){const b=$('#tprog');if(S.lang==='English'){b.style.display='none';b.classList.remove('busy');return}
+  if(tbusy){b.style.display='block';b.classList.add('busy');b.textContent='🌐 Translating to '+S.lang+'…'+(ttotal>60&&tdone?' '+Math.min(99,Math.round(tdone/Math.max(1,ttotal)*100))+'%':'')}
+  else if(tbad){b.classList.remove('busy');b.style.display='block';b.textContent='⟳ Translation paused. Tap to retry'}else{b.classList.remove('busy');b.style.display='none'}}
+function visKeys(){const s=new Set(),H=innerHeight,W=innerWidth,rg=document.createRange(),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  const inView=b=>b.width>0&&b.height>0&&b.bottom>0&&b.top<H&&b.right>0&&b.left<W;
+  while(n=w.nextNode()){const p=n.parentElement;if(!p||n.__s===undefined||p.closest(SKIP)||!elig(n.__s))continue;rg.selectNodeContents(n);if(inView(rg.getBoundingClientRect()))s.add(tpl(n.__s).k)}
+  document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(el=>{if(el.closest(SKIPA)||!inView(el.getBoundingClientRect()))return;for(const a of ATTR){const v=el.__sa&&el.__sa[a];if(v!==undefined&&elig(v))s.add(tpl(v).k)}});
+  return s}
+const chunkT=(keys,maxN,maxC)=>{const out=[];let cur=[],ch=0;for(const k of keys){if(cur.length&&(cur.length>=maxN||ch+k.length>maxC)){out.push(cur);cur=[];ch=0}cur.push(k);ch+=k.length}if(cur.length)out.push(cur);return out};
+/* what the person can see right now is translated first; the rest follows in bigger batches */
+async function runT(){if(tbusy||S.lang==='English')return;tbusy=1;tbad=0;const L=S.lang,c=UI[L]=UI[L]||{};prog();
+  try{for(let g=0;g<4&&tq.size;g++){const todo=[...tq].filter(k=>!c[k]);tq.clear();if(!todo.length)break;
+    const vk=visKeys(),vis=todo.filter(k=>vk.has(k)),rest=todo.filter(k=>!vk.has(k));
+    const bs=[...chunkT(vis,40,3000),...chunkT(rest,60,3500)];ttotal=todo.length;tdone=0;let ix=0,fail=0;prog();
+    await Promise.all([0,1].map(async()=>{while(ix<bs.length){const b=bs[ix++];if(S.lang!==L)return;let o=null;
+      for(let t=0;t<3&&!o;t++){try{o=await xlate(b,L)}catch(e){if(t<2)await new Promise(z=>setTimeout(z,900*(t+1)))}}
+      if(!o){fail++;continue}
+      b.forEach((k,i)=>{const t=o[i];if(typeof t==='string'&&t.trim()&&(t.match(/\{n\}/g)||[]).length===(k.match(/\{n\}/g)||[]).length)c[k]=t.trim()});
       tdone+=b.length;prog();walk(document.body);try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}}}));
-  }}finally{tbusy=0;document.title=tr(TITLE0);
-    if(S.lang===L){failed=failed.filter(k=>!c[k]);
-      if(failed.length){failed.forEach(k=>tq.add(k));if(++tretry<=4)trt=setTimeout(()=>{trt=0;runT()},2500*tretry);else tbad=1}else tretry=0;
-      draw();if($('#tr').classList.contains('on'))tourR()}
-    else if(S.lang!=='English'&&tq.size)setTimeout(runT,0);
-    prog()}}
-function flushT(){clearTimeout(tt);tt=setTimeout(()=>{if(!tbusy&&!trt&&!tbad&&tq.size&&S.lang!=='English')runT()},150)}
+    if(fail){tfail=Date.now();tbad=1;break}}
+  }finally{tbusy=0;document.title=tr(TITLE0);if(S.lang===L){draw();if($('#tr').classList.contains('on'))tourR()}prog()}}
+function flushT(){clearTimeout(tt);tt=setTimeout(()=>{if(!tbusy&&tq.size&&Date.now()-tfail>30000&&S.lang!=='English')runT()},150)}
 new MutationObserver(ms=>{if(S.lang==='English')return;ms.forEach(m=>{if(m.type==='characterData')tNode(m.target);else if(m.type==='attributes')tAttr(m.target);else m.addedNodes.forEach(n=>(n.nodeType===3||n.nodeType===1)&&walk(n))});if(tq.size)flushT()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 const extraStrings=()=>[...Object.values(URGL),...TIPS,...TOPICS,...TOUR.English,...Object.keys(AREAS),...Object.values(AREAS).flat().map(x=>x.replace(/[!*]$/,'')),...Object.values(CARE),...UIP.map(x=>x[0]),WEL.English(''),
  'Since today','A few days','1–2 weeks','Longer','Mild, I can carry on','Moderate, it slows me down','Severe, it stops me','Back','Next','Start again','Doctor summary','Talk it through with Vitals','Call 112','Yes, save','No','OK','Try again',
@@ -727,10 +728,10 @@ const extraStrings=()=>[...Object.values(URGL),...TIPS,...TOPICS,...TOUR.English
  'These symptoms can be serious. Call 112 or go to the nearest emergency room now.','Book a doctor visit today if you can.','Arrange a doctor visit in the next few days, sooner if it gets worse.',
  'Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.','Log out? Chats and health notes saved on this device will be cleared.','Could not read that photo. Try a JPG or PNG.','Voice input needs Chrome or Safari over HTTPS.'];
 function applyLang(){
-  if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear();tq.clear();tpend.clear();tbad=0;tretry=0;clearTimeout(trt);trt=0;document.title=TITLE0;prog();return}
-  tretry=0;tbad=0;clearTimeout(trt);trt=0;const c=UI[S.lang]||{};extraStrings().forEach(x=>{const k=tpl(x).k;if(elig(k)&&!c[k])tq.add(k)});walk(document.body);document.title=tr(TITLE0);if(tq.size)runT();prog()}
-function setLang(v){S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
-$('#vlang').innerHTML=$('#lang').innerHTML;$('#tprog').onclick=()=>{tretry=0;tbad=0;applyLang()};
+  if(S.lang==='English'){TN.forEach(n=>{if(n.isConnected&&n.nodeValue===n.__o)n.nodeValue=n.__s});TA.forEach(el=>{for(const a in el.__sa)if(el.getAttribute(a)===el.__oa[a])el.setAttribute(a,el.__sa[a])});TN.clear();TA.clear();tq.clear();tbad=0;document.title=TITLE0;prog();return}
+  tfail=0;const c=UI[S.lang]||{};extraStrings().forEach(x=>{const k=tpl(x).k;if(elig(k)&&!c[k])tq.add(k)});walk(document.body);document.title=tr(TITLE0);if(tq.size)runT();prog()}
+function setLang(v){stopSpeak();S.lang=v;S.vlang='';document.documentElement.lang=LANGS[v].split('-')[0];$('#lang').value=v;$('#lang2').value=v;$('#vlang').value=v;save();applyLang();draw();if($('#tr').classList.contains('on'))tourR();if(V.on)fillVoices()}
+$('#vlang').innerHTML=$('#lang').innerHTML;$('#tprog').onclick=()=>{tfail=0;applyLang()};
 $('#lang2').innerHTML=$('#lang').innerHTML;$('#lang2').value=S.lang;$('#lang2').onchange=e=>setLang(e.target.value);
 
 /* extra() additions: chart, schedule, nearby chips, language */
@@ -805,6 +806,13 @@ const V={on:false,r:null,barged:false,st:'idle',mm:false,mv:false},vS=t=>{$('#vs
 function vState(s){V.st=s;const b=$('#vc');['idle','listen','think','speak'].forEach(x=>b.classList.toggle('s-'+x,x===s))}
 const mkUtt=txt=>{const u=new SpeechSynthesisUtterance(txt),L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();u.lang=LANGS[VL()];const v=vs.find(x=>x.voiceURI===S.voice&&x.lang.toLowerCase().startsWith(L))||vs.find(x=>x.lang.toLowerCase().startsWith(L));if(v)u.voice=v;return u};
 function speakAll(txt,done){const ps=txt.match(/[^.!?।\n]+[.!?।]*\s*/g)||[txt];ps.forEach((p,i)=>{const u=mkUtt(p);if(i===ps.length-1&&done)u.onend=done;speechSynthesis.speak(u)})}
+var spkI=-1;
+function spkUI(){const b=$('#stopSpk');if(b)b.style.display=spkI>=0?'block':'none'}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(spkI>=0){spkI=-1;draw()}spkUI()}
+$('#stopSpk').onclick=stopSpeak;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&spkI>=0)stopSpeak()});
+addEventListener('pagehide',()=>{try{speechSynthesis.cancel()}catch(e){}});
+$('#voiceBtn').addEventListener('click',()=>{if(spkI>=0)stopSpeak()});
 function fillVoices(){const sel=$('#vvoice');if(!sel||!('speechSynthesis' in window))return;const L=LANGS[VL()].split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(L));
   sel.innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (online)'}</option>`).join(''):`<option value="">Device default (no ${esc(VL())} voice installed)</option>`;
   if(vs.length)sel.value=vs.some(v=>v.voiceURI===S.voice)?S.voice:vs[0].voiceURI}
@@ -874,7 +882,7 @@ else lib().then(l=>{let d=0;l.onAuthStateChanged(l.auth,u=>{if(d)return;d=1;if(u
 
 function nextVisitor(){
  if(!confirm(tr('Next visitor? This clears chats, medicines, allergies, vaccines and tracker data on this device.')))return;
- try{speechSynthesis.cancel()}catch(e){}
+ stopSpeak();
  if(V.on)$('#vx').click();
  const k={fbs:S.fbs,theme:S.theme,guest:S.guest,micOk:S.micOk,voice:S.voice,vbarge:S.vbarge,visitors:(S.visitors||0)+1};
  S=Object.assign(DEF(),k);
